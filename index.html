@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Laboratoire Bouayad Assistant</title>
+<meta name="description" content="Assistant du Laboratoire Bouayad à Fès : préparation des analyses (jeûne, glycémie, ECBU, selles…), horaires, adresse et contact.">
+<meta name="theme-color" content="#1D4E9E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Laboratoire Bouayad Assistant">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Aperçu du lien dans WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Laboratoire Bouayad Assistant">
+<meta property="og:description" content="Préparez vos analyses : jeûne, prélèvements, horaires et contact du laboratoire, à Fès.">
+<meta property="og:image" content="https://bouayadkarimlap-byte.github.io/Projet-1/icones/apercu-whatsapp.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://bouayadkarimlap-byte.github.io/Projet-1/">
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body {
+    height: 100dvh; display: flex; flex-direction: column; background: #F5F7FB; color: #17213A;
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  #app { position: relative; flex: 1; min-height: 0; }
+  #app > #bouayad-chatbot { position: absolute !important; inset: 0; height: auto !important; }
+
+  /* Bandeau d'installation sur l'écran d'accueil (masqué dans l'application installée) */
+  .ins {
+    flex: none; display: flex; align-items: center; gap: 10px;
+    padding: 9px 6px 9px 12px; padding-top: calc(9px + env(safe-area-inset-top));
+    background: #fff; border-bottom: 1px solid #DDE4F0;
+  }
+  .ins[hidden] { display: none; }
+  .ins img { flex: none; width: 40px; height: 40px; border-radius: 10px; }
+  .ins p { flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.35; }
+  .ins svg { width: 17px; height: 17px; vertical-align: -3px; color: #1D4E9E; }
+  .ins .go {
+    flex: none; height: 40px; padding: 0 16px; border: 0; border-radius: 20px;
+    background: #1D4E9E; color: #fff; font: inherit; font-weight: 650; cursor: pointer;
+  }
+  .ins .x {
+    flex: none; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none;
+    color: #5A6680; font-size: 24px; line-height: 1; cursor: pointer;
+  }
+  .ins button:focus-visible { outline: 3px solid #E9A21F; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="ins" id="install" role="region" aria-label="Installer l’assistant" hidden>
+  <img src="icones/icone-192.png" alt="" width="40" height="40">
+  <p id="insTxt">Installez l’assistant sur l’écran d’accueil de votre téléphone.</p>
+  <button class="go" id="insBtn" type="button" hidden>Installer</button>
+  <button class="x" id="insClose" type="button" aria-label="Fermer ce message">×</button>
+</div>
+<main id="app"></main>
+
+<script>
+  // Réglages propres à l'application : les liens (WhatsApp, appel, carte) s'ouvrent hors de l'application
+  window.BOUAYAD_CHATBOT_CONFIG = { linkTarget: '_blank' };
+</script>
+<script src="bouayad-chatbot.js" data-mode="fullpage" data-container="#app" defer></script>
+<script>
+  (function () {
+    var box = document.getElementById('install');
+    var txt = document.getElementById('insTxt');
+    var btn = document.getElementById('insBtn');
+    var shut = document.getElementById('insClose');
+    var KEY = 'bouayad-assistant-installation-fermee';
+    var deferred = null;
+    var installed = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+
+    function dismissed() { try { return window.localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+    function hide(remember) {
+      box.hidden = true;
+      if (remember) { try { window.localStorage.setItem(KEY, '1'); } catch (e) { /* sans effet */ } }
+    }
+    function show(html, withButton) {
+      if (installed || dismissed()) return;
+      txt.innerHTML = html;
+      btn.hidden = !withButton;
+      box.hidden = false;
+    }
+
+    var shareIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager" role="img"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+    var ua = window.navigator.userAgent || '';
+    var ios = /iphone|ipad|ipod/i.test(ua) || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+    var android = /android/i.test(ua);
+
+    // Android (Chrome, Samsung Internet…) : vraie installation en un geste
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      show('Installez l’assistant sur l’écran d’accueil de votre téléphone.', true);
+    });
+    window.addEventListener('appinstalled', function () { hide(true); });
+    btn.addEventListener('click', function () {
+      if (!deferred) return;
+      var ev = deferred;
+      deferred = null;
+      ev.prompt();
+      if (ev.userChoice && ev.userChoice.then) {
+        ev.userChoice.then(function (choice) { if (choice && choice.outcome === 'accepted') hide(true); });
+      }
+    });
+    shut.addEventListener('click', function () { hide(true); });
+
+    if (ios) {
+      // iPhone et iPad : pas de bouton possible, on montre le geste à faire
+      show('Pour l’avoir sur l’écran d’accueil : touchez ' + shareIcon + ' <b>Partager</b>, puis <b>« Sur l’écran d’accueil »</b>.', false);
+    } else if (android) {
+      // Si le navigateur ne propose pas l'installation (ou si le lien est ouvert dans une autre application)
+      window.setTimeout(function () {
+        if (deferred || !box.hidden) return;
+        show('Pour l’avoir sur l’écran d’accueil : ouvrez le menu <b>⋮</b> du navigateur, puis <b>« Ajouter à l’écran d’accueil »</b>.', false);
+      }, 4000);
+    }
+
+    // Fonctionne aussi sans connexion après la première visite
+    if ('serviceWorker' in window.navigator) {
+      window.addEventListener('load', function () {
+        window.navigator.serviceWorker.register('sw.js').catch(function () { /* sans effet sur l'assistant */ });
+      });
+    }
+  })();
+</script>
+</body>
+</html>

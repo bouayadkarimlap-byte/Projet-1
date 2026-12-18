@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Laboratoire Bouayad Assistant",
+  "short_name": "Laboratoire Bouayad Assistant",
+  "description": "Assistant du Laboratoire Bouayad à Fès : préparation des analyses, horaires, adresse et contact.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1D4E9E",
+  "theme_color": "#1D4E9E",
+  "categories": ["medical", "health"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
