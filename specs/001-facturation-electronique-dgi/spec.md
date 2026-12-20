@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-19
 
-**Status**: Draft
+**Status**: Draft — révision 1.1 proposée le 2026-12-20, en attente de validation du laboratoire
 
 **Input**: User description: "Facturation électronique DGI dans le Système Informatique Laboratoire
 BOUAYAD (SIL du laboratoire d'analyses médicales Bouayad, Fès, Maroc). Le module de facturation du
@@ -34,6 +34,20 @@ attendu : ces paramètres doivent pouvoir être ajustés sans refaire le module.
   par exemple 27-000001 (FR-001).
 - Q: Quelle durée de conservation ? → A: 10 ans (FR-022).
 - Q: Quel régime de TVA ? → A: analyses exonérées de TVA (FR-024).
+
+### Session 2026-12-20 (révision 1.1, à valider)
+
+- Fait nouveau : la loi de finances 2027 (loi n° 60-26, Bulletin officiel n° 7568 bis du
+  11 décembre 2026) modifie l'article 145-IX du CGI. Selon les comptes rendus de presse et de
+  cabinets (texte du Bulletin officiel non relu), la facture électronique y devient possible
+  « à titre optionnel », avec une application progressive selon un seuil de chiffre d'affaires
+  fixé par voie réglementaire ; les fournisseurs des marchés publics peuvent l'utiliser quel que
+  soit leur chiffre d'affaires. Le décret, le seuil, le calendrier et le cahier des charges
+  technique ne sont pas publiés au 2026-12-20. Conséquences : FR-025 et FR-026 ajoutées,
+  hypothèses mises à jour.
+- Q: Le libellé de l'analyse doit-il figurer dans les données transmises à la DGI ? → en attente
+  (FR-012) : la note du 2026-12-19 rapportée au canal dit « codes NABM et coefficients B sans
+  libellé », la clarification ci-dessus dit « avec libellé ».
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -192,6 +206,11 @@ historique, puis exporter un mois complet.
   dernière facture de 2027, la première facture de 2028 porte le numéro 28-000001.
 - Le certificat d'accès expire : l'administrateur est alerté avant l'expiration, et les envois
   restent en attente au lieu d'échouer en silence.
+- Le laboratoire répond à un marché public (hôpital, collectivité, établissement public) : il
+  peut utiliser la facture électronique quel que soit son chiffre d'affaires ; le régime se règle
+  par catégorie de client (FR-025).
+- La DGI fixe un seuil que le laboratoire n'atteint pas : la transmission reste désactivée, et le
+  laboratoire peut choisir de l'activer à titre volontaire (FR-025).
 - Version pilote : les factures émises en mode test utilisent une série distincte, marquée
   « TEST », et ne sont jamais transmises à la DGI.
 
@@ -214,9 +233,13 @@ historique, puis exporter un mois complet.
   payeur avec une date d'effet, sans changer les factures déjà émises.
 - **FR-005**: La facture DOIT afficher le coefficient B de chaque analyse au lieu du prix unitaire,
   et NE DOIT PAS porter le numéro de CIN du patient.
-- **FR-006**: La facture DOIT porter les mentions obligatoires exigées par la réglementation
-  fiscale marocaine, dont les identifiants fiscaux du laboratoire (ICE, identifiant fiscal) et,
-  pour un organisme payeur, son ICE.
+- **FR-006**: La facture DOIT porter les mentions obligatoires exigées par l'article 145-III du
+  Code général des impôts en vigueur, vérifiées dans le texte officiel avant la réalisation :
+  raison sociale et adresse du laboratoire, identifiant fiscal, numéro de taxe professionnelle,
+  ICE (et registre du commerce le cas échéant), numéro et date de la facture, identité du client
+  et, pour un organisme payeur, son ICE, détail des analyses, total, mention d'exonération de TVA
+  (FR-024) et mode de paiement. Chaque mention DOIT venir des paramètres du laboratoire, saisis
+  une seule fois.
 - **FR-007**: Le système DOIT produire pour chaque facture et chaque avoir une version imprimable
   et PDF, remise au patient ou à l'organisme comme aujourd'hui, pendant toute la période de
   transition.
@@ -239,8 +262,9 @@ historique, puis exporter un mois complet.
 - **FR-011**: Le système DOIT préparer, pour chaque facture et chaque avoir, des données
   électroniques complètes au format exigé par la DGI, sans aucune ressaisie.
 - **FR-012**: Les lignes des données transmises à la DGI DOIVENT reprendre, pour chaque analyse,
-  son code NABM, son libellé, son coefficient B et son montant, comme sur la facture remise au
-  patient ou à l'organisme.
+  son code NABM, son coefficient B et son montant [NEEDS CLARIFICATION: le libellé de l'analyse
+  est-il aussi transmis à la DGI ? Recommandation : non, le code NABM suffit à identifier l'acte
+  et le libellé révèle une donnée de santé].
 - **FR-013**: Lorsque la transmission est activée, le système DOIT envoyer chaque facture et chaque
   avoir à la plateforme de la DGI pour validation préalable, et enregistrer la réponse : identifiant
   de validation, date, éléments de contrôle fournis (par exemple un code QR), ou motif de rejet.
@@ -269,6 +293,15 @@ historique, puis exporter un mois complet.
 - **FR-022**: Le système DOIT conserver les factures, les avoirs, leurs données électroniques et
   les réponses de la DGI pendant au moins 10 ans, consultables par numéro, patient, payeur, période
   et état, et exportables par période.
+- **FR-025**: L'administrateur DOIT pouvoir régler le régime du laboratoire vis-à-vis de la
+  facture électronique, par catégorie de client et avec une date d'effet : « non concerné » (par
+  défaut, aucune transmission), « option volontaire » ou « obligatoire ». La transmission (FR-013)
+  ne fonctionne que dans les deux derniers régimes, et chaque changement de régime est tracé
+  (FR-021).
+- **FR-026**: Pour une facture adressée à un organisme payeur, les données transmises à la DGI
+  DOIVENT identifier le patient [NEEDS CLARIFICATION: par son seul numéro de dossier, ou aussi par
+  son nom ? Recommandation : numéro de dossier seulement, le nom restant sur la facture remise à
+  l'organisme]. Elles NE DOIVENT JAMAIS contenir le numéro de CIN ni un résultat d'analyse.
 - **FR-023**: En mode test (version pilote), les factures DOIVENT utiliser une série distincte,
   marquée « TEST », et ne jamais être transmises à la DGI.
 
@@ -308,14 +341,22 @@ historique, puis exporter un mois complet.
 - **SC-006**: Le comptable obtient l'export complet d'un mois (factures, avoirs, états DGI) en moins
   de 5 minutes.
 - **SC-007**: Sur un échantillon de 50 factures transmises, chaque ligne porte le code NABM et le
-  libellé de l'analyse, et aucun numéro de CIN n'apparaît dans les données envoyées à la DGI.
+  coefficient B de l'analyse, les données envoyées à la DGI ne contiennent que ce que FR-012 et
+  FR-026 autorisent, et aucun numéro de CIN ni résultat d'analyse n'y apparaît.
 
 ## Assumptions
 
-- Le décret d'application n'est pas encore publié ; la validation préalable (« clearance ») et le
-  format UBL sont ceux annoncés par la DGI et seront confirmés ou ajustés par paramètres (FR-018).
-- La DGI déploie l'obligation progressivement ; la date qui s'appliquera au laboratoire n'est pas
-  connue, donc la transmission est désactivée par défaut.
+- Au 2026-12-20, l'article 145-IX du CGI modifié par la loi de finances 2027 prévoit une facture
+  électronique d'abord optionnelle, puis une application progressive selon un seuil de chiffre
+  d'affaires que fixera un texte réglementaire. Le décret, le seuil, le calendrier, le cahier des
+  charges technique et la plateforme ne sont pas publiés ni en service. Le texte du Bulletin
+  officiel doit être relu avant la réalisation (constitution, principe VI).
+- La validation préalable (« clearance ») et le format UBL signé sont ceux annoncés oralement par
+  la DGI en 2026 ; ils seront confirmés ou ajustés par paramètres (FR-018).
+- La date qui s'appliquera au laboratoire n'est pas connue, et dépend du seuil : la transmission
+  est désactivée par défaut (FR-025, régime « non concerné »).
+- Les histoires 1, 2 et 5 (numérotation, avoirs, archivage) restent utiles même si la
+  transmission n'est jamais activée : elles répondent déjà aux règles de facturation en vigueur.
 - Le module s'intègre au SIL existant : dossiers patients, catalogue NABM, comptes et rôles. La
   version pilote installée le 17 décembre 2026 sert aux essais en mode test.
 - Le laboratoire dispose d'une connexion Internet pour la transmission ; la facturation continue de
