@@ -49,6 +49,8 @@ attendu : ces paramètres doivent pouvoir être ajustés sans refaire le module.
   sans libellé : code NABM, coefficient B et montant seulement (FR-012). Décision du laboratoire du
   2026-12-20, qui remplace la décision révisée du 2026-12-19. Le libellé reste sur la facture
   remise au patient ou à l'organisme.
+- Q: Comment identifier le patient dans les données DGI d'une facture à un organisme ? → A: par
+  son numéro de dossier et son nom (FR-026). Décision du laboratoire du 2026-12-20.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -299,9 +301,9 @@ historique, puis exporter un mois complet.
   ne fonctionne que dans les deux derniers régimes, et chaque changement de régime est tracé
   (FR-021).
 - **FR-026**: Pour une facture adressée à un organisme payeur, les données transmises à la DGI
-  DOIVENT identifier le patient [NEEDS CLARIFICATION: par son seul numéro de dossier, ou aussi par
-  son nom ? Recommandation : numéro de dossier seulement, le nom restant sur la facture remise à
-  l'organisme]. Elles NE DOIVENT JAMAIS contenir le numéro de CIN ni un résultat d'analyse.
+  DOIVENT identifier le patient par son numéro de dossier et par son nom (nom et prénom), comme sur
+  la facture remise à l'organisme. Elles NE DOIVENT JAMAIS contenir le numéro de CIN ni un résultat
+  d'analyse.
 - **FR-023**: En mode test (version pilote), les factures DOIVENT utiliser une série distincte,
   marquée « TEST », et ne jamais être transmises à la DGI.
 

@@ -22,6 +22,7 @@ Correspondance provisoire, à ajuster par paramètres quand la DGI publiera son 
 | Laboratoire : ICE, identifiant fiscal | `cac:PartyIdentification/cbc:ID` avec l'attribut `schemeID` fixé par la DGI |
 | Organisme payeur : raison sociale, ICE | `cac:AccountingCustomerParty/cac:Party` |
 | Patient payant : nom et prénom | `cac:AccountingCustomerParty/cac:Party/cac:PartyName` ; **aucun numéro de CIN** |
+| Facture à un organisme : patient concerné (numéro de dossier, nom et prénom) | `cbc:Note` d'en-tête ou élément prévu par le profil de la DGI (FR-026) ; **aucun numéro de CIN** |
 
 ## Lignes (une par analyse)
 
