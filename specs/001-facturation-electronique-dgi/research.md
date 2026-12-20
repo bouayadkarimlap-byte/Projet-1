@@ -57,7 +57,7 @@ Phase 0 du plan. Chaque point inconnu du contexte technique est tranché ci-dess
 ## R5. Correspondance avec UBL 2.1
 
 - **Decision** : chaque analyse devient une ligne dont la quantité est le coefficient B et le prix
-  unitaire la valeur du B du payeur ; la ligne porte le code NABM et le libellé (FR-012) ; TVA en
+  unitaire la valeur du B du payeur ; la ligne porte le code NABM, sans libellé (FR-012, décision du 2026-12-20) ; TVA en
   catégorie « exonérée » avec le motif « Exonération de TVA, article 91 (VI-1°) du CGI » ; l'avoir
   est un document « avoir » qui renvoie à la facture d'origine. Détail dans
   [contracts/ubl-facture.md](./contracts/ubl-facture.md).

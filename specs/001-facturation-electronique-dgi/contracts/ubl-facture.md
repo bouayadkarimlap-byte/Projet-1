@@ -31,7 +31,7 @@ Correspondance provisoire, à ajuster par paramètres quand la DGI publiera son 
 | Coefficient B | `cbc:InvoicedQuantity` (avoir : `cbc:CreditedQuantity`), unité « B » |
 | Valeur du B du payeur | `cac:Price/cbc:PriceAmount` |
 | Montant | `cbc:LineExtensionAmount` |
-| Libellé de l'analyse | `cac:Item/cbc:Name` |
+| Libellé de l'analyse | **Non transmis** (FR-012) ; `cac:Item/cbc:Name` reste absent, sauf si le profil de la DGI le rend obligatoire (alors le code NABM y est repris) |
 | Code NABM | `cac:Item/cac:SellersItemIdentification/cbc:ID` |
 | TVA | `cac:Item/cac:ClassifiedTaxCategory`, catégorie exonérée, taux 0 |
 

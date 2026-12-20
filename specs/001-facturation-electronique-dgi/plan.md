@@ -63,7 +63,7 @@ paramètres DGI).
 |----------|--------------|----------|
 | I. Sécurité du patient | Module de facturation, sans interprétation de résultat ni contenu médical nouveau | Conforme |
 | II. ISO 15189 et traçabilité | Journal en ajout seul, chaîné, vérifié au démarrage ; chaque action tracée (FR-021) | Conforme |
-| III. Confidentialité | Pas de CIN ; envoi à la DGI = échange réglementaire (principe VI) ; libellés transmis par décision du laboratoire (FR-012) ; rôles | Conforme, décision du laboratoire notée |
+| III. Confidentialité | Pas de CIN ; envoi à la DGI = échange réglementaire (principe VI) ; aucun libellé transmis, code NABM seul (FR-012, décision du 2026-12-20) ; rôles | Conforme, décision du laboratoire notée |
 | IV. Infrastructure intouchable | Aucune adresse IP, règle de pare-feu ou réglage Tailscale modifié ; sortie HTTPS seulement | Conforme |
 | V. Simple, en français | Aucune dépendance nouvelle ; PowerShell et .NET intégrés ; écrans en français | Conforme |
 | VI. Échanges DGI et CNSS | Numérotation, inaltérabilité, avoirs, données structurées, activation par paramètres, secrets protégés, mise en service après tests officiels | Conforme |

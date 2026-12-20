@@ -27,7 +27,7 @@ Scénarios qui prouvent que le module fonctionne de bout en bout. Les détails s
 6. **Avoir (FR-009, FR-010)** : émettre un avoir partiel avec motif ; il reçoit AV27-000001, il est
    lié à la facture, et un compte « accueil » est refusé avec `403`.
 7. **UBL (FR-011, FR-012)** : produire les documents des scénarios 3 et 6 ; ils sont valides au
-   regard des schémas UBL 2.1 et chaque ligne contient le code NABM et le libellé.
+   regard des schémas UBL 2.1 et chaque ligne contient le code NABM et le coefficient B, sans libellé.
 8. **Transmission (FR-013 à FR-017)** : transmission inactive → aucun envoi ; activer pour les
    organismes ; régler la simulation sur « accepte » → état « validée » avec identifiant ;
    « rejete » → motif affiché ; « indisponible » 30 minutes → file d'attente puis envoi automatique

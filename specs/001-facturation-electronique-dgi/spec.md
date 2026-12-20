@@ -45,9 +45,10 @@ attendu : ces paramètres doivent pouvoir être ajustés sans refaire le module.
   soit leur chiffre d'affaires. Le décret, le seuil, le calendrier et le cahier des charges
   technique ne sont pas publiés au 2026-12-20. Conséquences : FR-025 et FR-026 ajoutées,
   hypothèses mises à jour.
-- Q: Le libellé de l'analyse doit-il figurer dans les données transmises à la DGI ? → en attente
-  (FR-012) : la note du 2026-12-19 rapportée au canal dit « codes NABM et coefficients B sans
-  libellé », la clarification ci-dessus dit « avec libellé ».
+- Q: Le libellé de l'analyse doit-il figurer dans les données transmises à la DGI ? → A: non,
+  sans libellé : code NABM, coefficient B et montant seulement (FR-012). Décision du laboratoire du
+  2026-12-20, qui remplace la décision révisée du 2026-12-19. Le libellé reste sur la facture
+  remise au patient ou à l'organisme.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -262,9 +263,8 @@ historique, puis exporter un mois complet.
 - **FR-011**: Le système DOIT préparer, pour chaque facture et chaque avoir, des données
   électroniques complètes au format exigé par la DGI, sans aucune ressaisie.
 - **FR-012**: Les lignes des données transmises à la DGI DOIVENT reprendre, pour chaque analyse,
-  son code NABM, son coefficient B et son montant [NEEDS CLARIFICATION: le libellé de l'analyse
-  est-il aussi transmis à la DGI ? Recommandation : non, le code NABM suffit à identifier l'acte
-  et le libellé révèle une donnée de santé].
+  son code NABM, son coefficient B et son montant, et NE DOIVENT PAS contenir le libellé de
+  l'analyse, qui reste seulement sur la facture remise au patient ou à l'organisme.
 - **FR-013**: Lorsque la transmission est activée, le système DOIT envoyer chaque facture et chaque
   avoir à la plateforme de la DGI pour validation préalable, et enregistrer la réponse : identifiant
   de validation, date, éléments de contrôle fournis (par exemple un code QR), ou motif de rejet.

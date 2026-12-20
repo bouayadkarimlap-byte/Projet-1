@@ -32,7 +32,7 @@
 ## Notes
 
 - Points tranchés par le laboratoire le 2026-12-19 : une facture par dossier patient pour les
-  organismes (FR-008) ; code NABM et libellé de chaque analyse dans les données transmises à la
+  organismes (FR-008) ; code NABM sans libellé dans les données transmises à la
   DGI (FR-012) ; numéro « année sur deux chiffres + numéro d'ordre » (FR-001) ; conservation
   10 ans (FR-022) ; analyses exonérées de TVA (FR-024).
 - « UBL » et « PDF » sont cités comme formats exigés par la DGI et par l'usage, pas comme choix
