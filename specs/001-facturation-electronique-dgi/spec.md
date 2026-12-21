@@ -51,6 +51,10 @@ attendu : ces paramètres doivent pouvoir être ajustés sans refaire le module.
   remise au patient ou à l'organisme.
 - Q: Comment identifier le patient dans les données DGI d'une facture à un organisme ? → A: par
   son numéro de dossier et son nom (FR-026). Décision du laboratoire du 2026-12-20.
+- Q: Le laboratoire transmet-il volontairement dès l'ouverture de la plateforme, ou attend-il le
+  seuil obligatoire ? → A: il attend le seuil ; régime « non concerné » par défaut, avec un essai
+  en environnement de test dès que la DGI en ouvre un (FR-025, FR-027). Décision du laboratoire
+  du 2026-12-21.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -300,6 +304,9 @@ historique, puis exporter un mois complet.
   défaut, aucune transmission), « option volontaire » ou « obligatoire ». La transmission (FR-013)
   ne fonctionne que dans les deux derniers régimes, et chaque changement de régime est tracé
   (FR-021).
+- **FR-027**: Dès que la DGI ouvre un environnement de test, le système DOIT permettre d'y envoyer
+  des factures et des avoirs de la série « TEST » (FR-023), sans changer le régime du laboratoire
+  ni transmettre aucune facture réelle.
 - **FR-026**: Pour une facture adressée à un organisme payeur, les données transmises à la DGI
   DOIVENT identifier le patient par son numéro de dossier et par son nom (nom et prénom), comme sur
   la facture remise à l'organisme. Elles NE DOIVENT JAMAIS contenir le numéro de CIN ni un résultat
@@ -355,8 +362,10 @@ historique, puis exporter un mois complet.
   officiel doit être relu avant la réalisation (constitution, principe VI).
 - La validation préalable (« clearance ») et le format UBL signé sont ceux annoncés oralement par
   la DGI en 2026 ; ils seront confirmés ou ajustés par paramètres (FR-018).
-- La date qui s'appliquera au laboratoire n'est pas connue, et dépend du seuil : la transmission
-  est désactivée par défaut (FR-025, régime « non concerné »).
+- La date qui s'appliquera au laboratoire n'est pas connue, et dépend du seuil. Le laboratoire a
+  choisi d'attendre ce seuil plutôt que d'opter volontairement : la transmission est désactivée
+  par défaut (FR-025, régime « non concerné »), et seul un essai en environnement de test est
+  prévu avant l'obligation (FR-027).
 - Les histoires 1, 2 et 5 (numérotation, avoirs, archivage) restent utiles même si la
   transmission n'est jamais activée : elles répondent déjà aux règles de facturation en vigueur.
 - Le module s'intègre au SIL existant : dossiers patients, catalogue NABM, comptes et rôles. La
