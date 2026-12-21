@@ -55,6 +55,9 @@ attendu : ces paramètres doivent pouvoir être ajustés sans refaire le module.
   seuil obligatoire ? → A: il attend le seuil ; régime « non concerné » par défaut, avec un essai
   en environnement de test dès que la DGI en ouvre un (FR-025, FR-027). Décision du laboratoire
   du 2026-12-21.
+- Q: Le laboratoire facture-t-il des clients publics dans le cadre de marchés publics ? → A: non,
+  pas aujourd'hui ; la catégorie « clients publics » de FR-025 reste prévue, réglée sur « non
+  concerné ». Réponse du laboratoire du 2026-12-21.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -213,9 +216,10 @@ historique, puis exporter un mois complet.
   dernière facture de 2027, la première facture de 2028 porte le numéro 28-000001.
 - Le certificat d'accès expire : l'administrateur est alerté avant l'expiration, et les envois
   restent en attente au lieu d'échouer en silence.
-- Le laboratoire répond à un marché public (hôpital, collectivité, établissement public) : il
-  peut utiliser la facture électronique quel que soit son chiffre d'affaires ; le régime se règle
-  par catégorie de client (FR-025).
+- Le laboratoire répond un jour à un marché public (hôpital, collectivité, établissement public) :
+  il peut utiliser la facture électronique quel que soit son chiffre d'affaires ; il suffit de
+  régler la catégorie « clients publics » (FR-025), aujourd'hui sur « non concerné » car le
+  laboratoire n'a pas de marché public.
 - La DGI fixe un seuil que le laboratoire n'atteint pas : la transmission reste désactivée, et le
   laboratoire peut choisir de l'activer à titre volontaire (FR-025).
 - Version pilote : les factures émises en mode test utilisent une série distincte, marquée
@@ -300,7 +304,8 @@ historique, puis exporter un mois complet.
   les réponses de la DGI pendant au moins 10 ans, consultables par numéro, patient, payeur, période
   et état, et exportables par période.
 - **FR-025**: L'administrateur DOIT pouvoir régler le régime du laboratoire vis-à-vis de la
-  facture électronique, par catégorie de client et avec une date d'effet : « non concerné » (par
+  facture électronique, par catégorie de client (patients, organismes payeurs, clients publics) et
+  avec une date d'effet : « non concerné » (par
   défaut, aucune transmission), « option volontaire » ou « obligatoire ». La transmission (FR-013)
   ne fonctionne que dans les deux derniers régimes, et chaque changement de régime est tracé
   (FR-021).
