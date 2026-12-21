@@ -15,7 +15,17 @@ Phase 0 du plan. Chaque point inconnu du contexte technique est tranché ci-dess
   dépendre d'un détail technique encore inconnu.
 - **Alternatives considered** : attendre le décret avant de développer (rejeté : la constitution
   impose de préparer dès maintenant) ; écrire directement le format final (rejeté : non publié).
+- **Mise à jour du 2026-12-20** : la loi de finances 2027 (loi n° 60-26, Bulletin officiel
+  n° 7568 bis du 11 décembre 2026) modifie l'article 145-IX du CGI : facture électronique
+  optionnelle, application progressive selon un seuil de chiffre d'affaires fixé par voie
+  réglementaire, ouverte aux fournisseurs des marchés publics quel que soit leur chiffre
+  d'affaires. Décret, seuil, calendrier et cahier des charges non publiés. Le laboratoire attend
+  le seuil (spec, FR-025 et FR-027). Texte du Bulletin officiel à relire avant la réalisation
+  (non consulté directement : comptes rendus ci-dessous).
 - **Sources** :
+  - https://medias24.com/2026/12/08/toutes-les-mesures-fiscales-de-la-loi-de-finances-2027-dans-le-detail-1800286
+  - https://www.lodj.ma/Facturation-electronique-le-PLF-2027-prevoit-une-adoption-d-abord-facultative_a195753.html
+  - https://www.maroc-compta.com/2026/12/loi-de-finances-2027-publiee-au-bo-7568.html
   - https://lematin.ma/economie/facturation-electronique-au-maroc-la-plateforme-de-la-dgi-est-prete/380274
   - https://edicomgroup.com/fr/blog/maroc-obligation-facturation-electronique
   - https://upsilon-consulting.com/facturation-electronique-maroc-2026/
