@@ -72,16 +72,14 @@ nav{display:flex;gap:2px;margin-inline-start:auto}nav a{padding:11px 10px;text-d
 
 <style>
 #film{background:var(--soft)}
-.film{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,340px);gap:clamp(28px,6vw,96px);align-items:center;justify-content:space-between}
-.film video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#efece2;box-shadow:0 18px 40px #052c5233}
-.goals{list-style:none;margin:0 0 22px;padding:0;max-width:560px}.goals li{padding:14px 0;border-top:1px solid var(--line)}.goals b{display:block;font-size:24px;font-weight:600;color:var(--blue)}
-@media(max-width:760px){.film{grid-template-columns:minmax(0,1fr)}.film video{max-width:340px;margin:auto}}
+.film video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#efece2;box-shadow:0 18px 40px #052c5233}
+.goals{list-style:none;margin:28px 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 32px}.goals li{padding-top:14px;border-top:1px solid var(--line)}.goals b{display:block;font-size:24px;font-weight:600;color:var(--blue)}
 </style>
 <section class="band" id="film"><div class="wrap film">
-<div><h2 data-t="vT">Découvrez le laboratoire en 55 secondes</h2>
+<h2 data-t="vT">Découvrez le laboratoire en 55 secondes</h2>
+<video id="vid" controls playsinline preload="none" poster="film-large.jpg" aria-label="Film de présentation du laboratoire"><source src="film-large.mp4" type="video/mp4"></video>
 <ul class="goals"><li><b data-t="v1">Être précis</b><span data-t="v1d">Pour chaque analyse, dans chaque discipline.</span></li><li><b data-t="v2">Être clair</b><span data-t="v2d">Dans chaque résultat, sur place ou par e-mail.</span></li><li><b data-t="v3">Être proche</b><span data-t="v3d">Jusque chez vous, pour un prélèvement sur appel.</span></li></ul>
-<p class="note" style="margin:0" data-t="vN">Film en français, avec le son.</p></div>
-<video id="vid" controls playsinline preload="none" poster="film.jpg" aria-label="Film de présentation du laboratoire"><source src="film.mp4" type="video/mp4"></video>
+<p class="note" style="margin:0" data-t="vN">Film en français, avec le son.</p>
 </div></section>
 
 <style>
@@ -158,12 +156,12 @@ nav{display:flex;gap:2px;margin-inline-start:auto}nav a{padding:11px 10px;text-d
 
 <style>
 #labo{background:var(--night);color:#fff}#labo p{color:#d3e3f3}
-.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
-.disc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:0 28px}.disc li{padding:14px 0;border-top:1px solid #ffffff30}.disc b{display:block;font-size:20px;font-weight:600;line-height:1.25}.disc span{color:#b9d0e6;font-size:16px}.disc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:10px}
-.iso{border:1px solid var(--gold);border-radius:12px;padding:20px;margin-top:26px}.iso p{margin:0}
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px)}
+.park{margin-top:clamp(32px,4vw,56px)}.park h3{font-size:clamp(24px,2.6vw,32px)}.disc{list-style:none;margin:20px 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:26px 20px}.disc :is(img,svg){display:block;width:100%;aspect-ratio:256/176;object-fit:cover;border-radius:12px;margin-bottom:10px}.disc b{display:block;font-size:19px;font-weight:600;line-height:1.25}.disc span{color:#b9d0e6;font-size:16px}
+.iso{border:1px solid var(--gold);border-radius:12px;padding:24px}.iso p{margin:0}
 @media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="labo"><div class="wrap lab"><div><h2 data-t="lT">Un laboratoire privé, dirigé par le Dr Karim Bouayad</h2><p data-t="lI">Biologistes, techniciens et infirmières préleveuses vous accueillent à Fès, du prélèvement jusqu'au résultat validé.</p><div class="iso"><h3 data-t="iT">Démarche qualité ISO 15189</h3><p data-t="iI">Le laboratoire prépare son accréditation : procédures écrites, contrôles de qualité et suivi de chaque échantillon. L'accréditation n'est pas encore obtenue.</p></div></div><div><h3 data-t="mT">Nos automates</h3><ul class="disc" id="disc"></ul></div></div></section>
+<section class="band" id="labo"><div class="wrap lab"><div><h2 data-t="lT">Un laboratoire privé, dirigé par le Dr Karim Bouayad</h2><p data-t="lI">Biologistes, techniciens et infirmières préleveuses vous accueillent à Fès, du prélèvement jusqu'au résultat validé.</p></div><div class="iso"><h3 data-t="iT">Démarche qualité ISO 15189</h3><p data-t="iI">Le laboratoire prépare son accréditation : procédures écrites, contrôles de qualité et suivi de chaque échantillon. L'accréditation n'est pas encore obtenue.</p></div></div><div class="wrap park"><h3 data-t="mT">Nos automates</h3><ul class="disc" id="disc"></ul><p style="font-size:15px;margin:0" data-t="mN">Les dessins illustrent le type d'analyse, et non les appareils.</p></div></section>
 
 <style>
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:clamp(20px,4vw,64px)}
@@ -236,7 +234,7 @@ dT:['Prélèvement à domicile, sur appel','أخذ العينات في المن�
 fN:['Nom et prénom','الاسم الكامل'],fT:['Téléphone','رقم الهاتف'],fD:['Date souhaitée','التاريخ المرغوب'],fL:['Lieu du prélèvement','مكان أخذ العينة'],l0:['Au laboratoire','في المختبر'],l1:['À domicile','في المنزل'],fA:['Adresse à domicile','عنوان المنزل'],fB:['Préparer mon message WhatsApp','تحضير رسالة واتساب'],fP:["Ce site n'enregistre pas vos informations sur un serveur.",'هذا الموقع لا يسجل معلوماتكم على أي خادم.'],
 sT:['Recevez vos résultats','استلام النتائج'],sI:['Vos résultats sont couverts par le secret médical. Montrez-les à votre médecin : lui seul peut les interpréter avec votre état de santé.','نتائجكم محمية بالسر الطبي. اعرضوها على طبيبكم لتفسيرها حسب حالتكم الصحية.'],
 lT:['Un laboratoire privé, dirigé par le Dr Karim Bouayad','مختبر خاص تحت إدارة الدكتور كريم بوعياد'],lI:["Biologistes, techniciens et infirmières préleveuses vous accueillent à Fès, du prélèvement jusqu'au résultat validé.",'يستقبلكم بفاس فريق من البيولوجيين والتقنيين والممرضات، من أخذ العينة إلى المصادقة على النتيجة.'],
-mT:['Nos automates','أجهزتنا الآلية'],
+mT:['Nos automates','أجهزتنا الآلية'],mN:["Les dessins illustrent le type d'analyse, et non les appareils.",'الرسوم توضح نوع التحليل وليس الأجهزة.'],
 iT:['Démarche qualité ISO 15189','نهج الجودة ISO 15189'],iI:["Le laboratoire prépare son accréditation : procédures écrites, contrôles de qualité et suivi de chaque échantillon. L'accréditation n'est pas encore obtenue.",'يستعد المختبر للحصول على الاعتماد: مساطر مكتوبة، مراقبة الجودة وتتبع كل عينة. لم يتم الحصول على الاعتماد بعد.'],
 qT:['Questions fréquentes','أسئلة متكررة'],kT:['Venez nous voir','زورونا'],call:['Appeler','اتصال'],way:['Itinéraire','الطريق'],hT:['Horaires, sans interruption','أوقات العمل دون انقطاع'],hN:["Ouvert les jours fériés, sauf s'ils tombent un dimanche.",'مفتوح أيام العطل الرسمية، إلا إذا صادفت يوم الأحد.'],
 f1:["Laboratoire Bouayad d'analyses médicales, Fès",'مختبر بوعياد للتحاليل الطبية، فاس'],f2:['Prototype de démonstration, décembre 2026. Les consignes et la nomenclature doivent être validées par le biologiste avant la mise en ligne.','نموذج تجريبي، دجنبر 2026. يجب أن يصادق البيولوجي على التعليمات والمصنف قبل النشر.'],bp:['Préparer','التحضير']};
@@ -248,8 +246,23 @@ const TIPS=[
 [['À apporter','ما يجب إحضاره'],["L'ordonnance, la carte d'identité, la carte ou l'attestation CNSS, CNOPS ou mutuelle, et vos anciens résultats.",'الوصفة الطبية، البطاقة الوطنية، بطاقة أو شهادة CNSS أو CNOPS أو التعاضدية، ونتائجكم السابقة.']],
 [['Traitement anticoagulant ou thyroïdien','علاج التخثر أو الغدة الدرقية'],["Signalez-le à l'accueil avec la dose et l'heure de la dernière prise : cela compte pour lire le résultat.",'أخبروا الاستقبال بالجرعة وبوقت آخر تناول للدواء، لأن ذلك مهم لقراءة النتيجة.']]];
 const WAY=[[['Au laboratoire','في المختبر'],["Présentez votre reçu et votre carte d'identité.",'قدّموا الوصل والبطاقة الوطنية.']],[['Par e-mail','عبر البريد الإلكتروني'],["Donnez votre adresse à l'accueil le jour du prélèvement.",'أعطوا عنوانكم الإلكتروني للاستقبال يوم أخذ العينة.']],[['À votre médecin','إلى طبيبكم'],['Nous pouvons envoyer les résultats au médecin prescripteur.','يمكننا إرسال النتائج إلى الطبيب المعالج.']]];
-// [nom, rôle fr, rôle ar, fichier photo ou '' tant que la photo du laboratoire n'est pas fournie]
-const D=[['Beckman Coulter AU480','Biochimie','الكيمياء الحيوية',''],['Beckman Coulter Access 2','Hormones et marqueurs','الهرمونات والواسمات',''],['AIA-CL300','Hormones et marqueurs','الهرمونات والواسمات',''],['mini VIDAS','Sérologie et immunologie','الأمصال والمناعة',''],['Mindray BC-780','Numération sanguine','تعداد الدم',''],['Sysmex XS-1000i','Numération sanguine','تعداد الدم',''],['Stago STA R Max','Coagulation','تخثر الدم',''],['MicroScan','Bactéries et antibiogramme','الجراثيم وحساسيتها للمضادات الحيوية',''],['GeneXpert 10 couleurs','Biologie moléculaire (PCR)','البيولوجيا الجزيئية (PCR)',''],['Alegria','Auto-immunité','المناعة الذاتية','']];
+// [nom, rôle fr, rôle ar, dessin, photo : nom du fichier, ou '' tant que la photo du laboratoire n'est pas fournie]
+const D=[['Beckman Coulter AU480','Biochimie','الكيمياء الحيوية','cuv',''],['Beckman Coulter Access 2','Hormones et marqueurs','الهرمونات والواسمات','ac',''],['AIA-CL300','Hormones et marqueurs','الهرمونات والواسمات','lum',''],['mini VIDAS','Sérologie et immunologie','الأمصال والمناعة','bar',''],['Mindray BC-780','Numération sanguine','تعداد الدم','gr',''],['Sysmex XS-1000i','Numération sanguine','تعداد الدم','nu',''],['Stago STA R Max','Coagulation','تخثر الدم','fib',''],['MicroScan','Bactéries et antibiogramme','الجراثيم وحساسيتها للمضادات الحيوية','pet',''],['GeneXpert 10 couleurs','Biologie moléculaire (PCR)','البيولوجيا الجزيئية (PCR)','pcr',''],['Alegria','Auto-immunité','المناعة الذاتية','cel','']];
+const rnd=(n,f)=>{let z=7;const g=()=>(z=z*16807%2147483647)/2147483647;return Array.from({length:n},(_,i)=>f(i,g)).join('')};
+const rbc=(x,y,k)=>`<g transform="translate(${x} ${y}) rotate(${k*40-20}) scale(${.8+k*.4})"><ellipse rx="24" ry="17" fill="#c9202b"/><ellipse rx="12" ry="7" fill="#96121c"/></g>`;
+const ab=(x,y,a,c)=>`<g transform="translate(${x} ${y}) rotate(${a})" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"><path d="M0 26V0L-15-19M0 0 15-19"/></g>`;
+// dessins de l'analyse réalisée, pas des appareils
+const ART={
+cuv:['#0b4a82',['#f2c14e','#f0a03c','#e8743b','#dc4a3d','#b92b45'].map((c,i)=>`<path d="M${34+i*44} 34h28v112a14 14 0 0 1-28 0z" fill="#ffffff2e"/><path d="M${34+i*44} ${62+i*7}h28v${84-i*7}a14 14 0 0 1-28 0z" fill="${c}"/>`).join('')],
+ac:['#123f73',rnd(9,(i,g)=>ab(40+i%5*50,50+(i>4)*64+g()*14,g()*90-45,i%2?'#8fd0ff':'#ffd37a'))],
+lum:['#081d38',rnd(8,(i,g)=>`<circle cx="${52+i%4*50}" cy="${58+(i>3)*66}" r="30" fill="#39d3ff" opacity="${(.08+g()*.2).toFixed(2)}"/><circle cx="${52+i%4*50}" cy="${58+(i>3)*66}" r="17" fill="#39d3ff" opacity="${(.35+g()*.65).toFixed(2)}"/>`)],
+bar:['#1b4f7f',[0,1,2].map(k=>`<rect x="26" y="${32+k*44}" width="204" height="32" rx="8" fill="#ffffff24"/>`+rnd(7,i=>`<circle cx="${44+i*28}" cy="${48+k*44}" r="9" fill="${i==6?['#b48cff','#e3d6ff','#7a4fd0'][k]:'#d9e8f6'}" opacity="${i==6?1:.55}"/>`)).join('')],
+gr:['#f6dcd8',rnd(13,(i,g)=>rbc(20+i%5*55+g()*16,28+Math.floor(i/5)*56+g()*18,g()))],
+nu:['#0a2747',rnd(120,(i,g)=>{const k=i%4,c=[[80,120,'#ff6b6b',16],[128,72,'#6bb8ff',20],[178,104,'#ffd166',15],[196,48,'#7be0a5',11]][k],u=()=>(g()+g()+g()-1.5)*c[3]*1.7;return `<circle cx="${(c[0]+u()).toFixed(1)}" cy="${(c[1]+u()).toFixed(1)}" r="2.6" fill="${c[2]}"/>`})+'<path d="M32 20v142h206" fill="none" stroke="#ffffff80" stroke-width="2"/>'],
+fib:['#3a1220',rbc(70,70,.4)+rbc(150,112,.9)+rbc(196,52,.2)+rbc(104,136,.6)+rnd(26,(i,g)=>`<path d="M${(g()*256).toFixed(0)} ${i%2?0:176}Q${(g()*256).toFixed(0)} ${(g()*176).toFixed(0)} ${(g()*256).toFixed(0)} ${i%2?176:0}" fill="none" stroke="#f7e3c8" stroke-width="${(1+g()*2).toFixed(1)}" opacity=".7"/>`)],
+pet:['#24506b','<circle cx="128" cy="88" r="78" fill="#f0dfae" stroke="#ffffffc0" stroke-width="6"/>'+[[96,58,24],[160,62,15],[92,118,13],[158,120,27],[128,90,9]].map(([x,y,h])=>`<circle cx="${x}" cy="${y}" r="${h}" fill="#b98a4a" opacity=".75"/><circle cx="${x}" cy="${y}" r="8" fill="#fff"/>`).join('')],
+pcr:['#071a33','<path d="M26 18v136h212" fill="none" stroke="#ffffff70" stroke-width="2"/>'+['#ff5d5d','#ff9640','#ffd23f','#b6e34b','#4fd67d','#36d6c8','#3fb0ff','#5b7bff','#a066ff','#ff6fc8'].map((c,i)=>`<path d="M28 150H${48+i*13}C${74+i*13} 150 ${74+i*13} ${32+i*5} ${108+i*13} ${32+i*5}H236" fill="none" stroke="${c}" stroke-width="3"/>`).join('')],
+cel:['#04201f',rnd(7,(i,g)=>{const x=46+i%4*56+(i>3)*26,y=52+(i>3)*72;return `<ellipse cx="${x}" cy="${y}" rx="29" ry="25" fill="#1d7a55" opacity=".55"/><circle cx="${x}" cy="${y}" r="15" fill="#5dffa0"/>`+[0,1,2,3].map(()=>`<circle cx="${(x+g()*18-9).toFixed(0)}" cy="${(y+g()*18-9).toFixed(0)}" r="2.6" fill="#d8ffe6"/>`).join('')})]};
 const Q=[
 [["Puis-je boire de l'eau si je suis à jeun ?",'هل يمكنني شرب الماء وأنا صائم للتحليل؟'],["Oui, de l'eau plate seulement. Évitez le café, le thé, les jus et le tabac.",'نعم، الماء فقط. تجنبوا القهوة والشاي والعصير والتدخين.']],
 [['Je ne trouve pas mon analyse, que faire ?','لم أجد التحليل المطلوب، ماذا أفعل؟'],['Envoyez une photo de votre ordonnance sur WhatsApp au 06 51 24 09 42. Nous vous dirons comment vous préparer.','أرسلوا صورة الوصفة عبر واتساب إلى الرقم 06 51 24 09 42 وسنخبركم بكيفية التحضير.']],
@@ -286,7 +299,7 @@ function all(){document.documentElement.lang=L?'ar':'fr';document.documentElemen
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][L]);$('q').placeholder=X.ph[L];$('q').ariaLabel=X.ph[L];
  $('chips').innerHTML=P.map((p,i)=>`<button type="button" data-p="${i}">${p[L]}</button>`).join('');
  $('tC').textContent=X.tc[L];$('tF').textContent=`${X.tf[L]} (${A.length})`;const fv=$('fam').value;$('fam').innerHTML=`<option value="">${X.af[L]}</option>`+Object.entries(FAM).map(([k,v])=>`<option value="${k}">${v[L]}</option>`).join('');$('fam').value=fv;
- $('tips').innerHTML=pair(TIPS);$('way').innerHTML=pair(WAY);$('disc').innerHTML=D.map(d=>`<li>${d[3]?`<img src="${d[3]}" alt="${d[0]}" loading="lazy">`:''}<b><bdi>${d[0]}</bdi></b><span>${d[1+L]}</span></li>`).join('');
+ $('tips').innerHTML=pair(TIPS);$('way').innerHTML=pair(WAY);$('disc').innerHTML=D.map(d=>`<li>${d[4]?`<img src="${d[4]}" alt="${d[0]}" loading="lazy">`:`<svg viewBox="0 0 256 176" aria-hidden="true"><rect width="256" height="176" fill="${ART[d[3]][0]}"/>${ART[d[3]][1]}</svg>`}<b><bdi>${d[0]}</bdi></b><span>${d[1+L]}</span></li>`).join('');
  $('faq').innerHTML=Q.map(([q,r],i)=>`<details ${i?'':'open'}><summary>${q[L]}</summary><p>${r[L]}</p></details>`).join('');
  $('ready').hidden=$('err').hidden=true;list();slip();status()}
 $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Laboratoire Bouayad, avenue Moulay Rachid, route de Sefrou, Fès');
