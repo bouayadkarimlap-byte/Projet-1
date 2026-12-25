@@ -144,7 +144,7 @@ nav{display:flex;gap:2px;margin-inline-start:auto}nav a{padding:11px 10px;text-d
 <p id="err" role="alert" hidden></p>
 <button class="btn wa" data-t="fB">Préparer mon message WhatsApp</button>
 <div id="ready" hidden></div>
-<p class="note" data-t="fP">Ce site n'enregistre pas vos informations sur un serveur.</p>
+<p class="note" data-t="fP">Les informations de ce formulaire ne sont pas enregistrées sur un serveur.</p>
 </form></div></section>
 
 <style>
@@ -174,7 +174,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:56
 #contact{background:var(--soft)}.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px 56px}
 .hrs{margin:0;padding:0;list-style:none}.hrs li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line)}.hrs .now{background:var(--deep);color:#fff;border-radius:8px;font-weight:600}
 .num{font-size:clamp(30px,4vw,42px);font-weight:600;margin:0 0 14px;white-space:nowrap}.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .b{background:var(--deep)}
-footer{background:var(--night);color:#d3e3f3;padding:26px max(5vw,16px) 96px;font-size:15px}footer p{max-width:none;margin:0 0 6px}
+footer{background:var(--night);color:#d3e3f3;padding:26px max(5vw,16px) 96px;font-size:15px}footer p{max-width:none;margin:0 0 6px}#vis{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #ffffff2b}#vis .vt{font-size:17px}#vis .vt b{font-size:30px;font-weight:600;color:#fff}#vis ul{list-style:none;margin:8px 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px}#vis li b{color:#fff;font-weight:600}
 .bar{position:fixed;inset:auto 0 0;z-index:8;display:none;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line)}.bar a{min-height:58px;display:grid;place-items:center;text-decoration:none;font-weight:600}.bar a:last-child{background:#0f7a45;color:#fff}
 @media(max-width:700px){.bar{display:grid}}@media(min-width:701px){footer{padding-bottom:26px}}
 </style>
@@ -182,7 +182,7 @@ footer{background:var(--night);color:#d3e3f3;padding:26px max(5vw,16px) 96px;fon
 <div><h2 data-t="kT">Venez nous voir</h2><p data-t="addr">3, avenue Moulay Rachid, route de Sefrou, Fès</p><p class="num"><bdi>06 51 24 09 42</bdi></p><div class="acts"><a class="btn b" href="tel:+212651240942" data-t="call">Appeler</a><a class="btn wa" href="https://wa.me/212651240942" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="map" target="_blank" rel="noopener" data-t="way">Itinéraire</a></div></div>
 <div><h3 data-t="hT">Horaires, sans interruption</h3><ul class="hrs" id="hrs"></ul><p class="note" style="margin-top:12px" data-t="hN">Ouvert les jours fériés, sauf s'ils tombent un dimanche.</p></div>
 </div></section>
-<footer><p data-t="f1">Laboratoire Bouayad d'analyses médicales, Fès</p><p data-t="f2">Prototype de démonstration, décembre 2026. Les consignes et la nomenclature doivent être validées par le biologiste avant la mise en ligne.</p></footer>
+<footer><div id="vis" hidden><p class="vt"><b id="visN"></b> <span id="visD"></span></p><ul id="visL"></ul><p data-t="vP">Comptage anonyme : ville approximative et pays, sans adresse IP ni cookie publicitaire.</p></div><p data-t="f1">Laboratoire Bouayad d'analyses médicales, Fès</p><p data-t="f2">Prototype de démonstration, décembre 2026. Les consignes et la nomenclature doivent être validées par le biologiste avant la mise en ligne.</p></footer>
 <div class="bar"><a href="tel:+212651240942" data-t="call">Appeler</a><a href="#preparer" data-t="bp">Préparer</a><a href="https://wa.me/212651240942" target="_blank" rel="noopener">WhatsApp</a></div>
 
 <script src="nomenclature.js"></script>
@@ -231,13 +231,13 @@ none:['Aucune analyse trouvée. Envoyez-nous votre ordonnance sur WhatsApp.','ل
 cT:['Les consignes avant un prélèvement','التعليمات قبل أخذ العينة'],never:["N'arrêtez jamais un traitement sans l'avis de votre médecin. Dites-nous quels médicaments vous prenez, et à quelle heure.",'لا توقفوا أي علاج دون استشارة طبيبكم. أخبرونا بالأدوية التي تتناولونها وبوقت تناولها.'],
 rT:['Demandez un rendez-vous','اطلبوا موعداً'],rI:['Remplissez le formulaire : il prépare un message que vous envoyez vous-même au laboratoire sur WhatsApp. Nous vous répondons pour confirmer.','املؤوا الاستمارة: ستُحضَّر رسالة ترسلونها بأنفسكم إلى المختبر عبر واتساب، ثم نجيبكم لتأكيد الموعد.'],
 dT:['Prélèvement à domicile, sur appel','أخذ العينات في المنزل عند الاتصال'],dI:['Appelez-nous ou choisissez « À domicile » dans le formulaire, avec votre adresse.','اتصلوا بنا أو اختاروا «في المنزل» في الاستمارة مع كتابة العنوان.'],
-fN:['Nom et prénom','الاسم الكامل'],fT:['Téléphone','رقم الهاتف'],fD:['Date souhaitée','التاريخ المرغوب'],fL:['Lieu du prélèvement','مكان أخذ العينة'],l0:['Au laboratoire','في المختبر'],l1:['À domicile','في المنزل'],fA:['Adresse à domicile','عنوان المنزل'],fB:['Préparer mon message WhatsApp','تحضير رسالة واتساب'],fP:["Ce site n'enregistre pas vos informations sur un serveur.",'هذا الموقع لا يسجل معلوماتكم على أي خادم.'],
+fN:['Nom et prénom','الاسم الكامل'],fT:['Téléphone','رقم الهاتف'],fD:['Date souhaitée','التاريخ المرغوب'],fL:['Lieu du prélèvement','مكان أخذ العينة'],l0:['Au laboratoire','في المختبر'],l1:['À domicile','في المنزل'],fA:['Adresse à domicile','عنوان المنزل'],fB:['Préparer mon message WhatsApp','تحضير رسالة واتساب'],fP:["Les informations de ce formulaire ne sont pas enregistrées sur un serveur.",'معلومات هذه الاستمارة لا تُسجَّل على أي خادم.'],
 sT:['Recevez vos résultats','استلام النتائج'],sI:['Vos résultats sont couverts par le secret médical. Montrez-les à votre médecin : lui seul peut les interpréter avec votre état de santé.','نتائجكم محمية بالسر الطبي. اعرضوها على طبيبكم لتفسيرها حسب حالتكم الصحية.'],
 lT:['Un laboratoire privé, dirigé par le Dr Karim Bouayad','مختبر خاص تحت إدارة الدكتور كريم بوعياد'],lI:["Biologistes, techniciens et infirmières préleveuses vous accueillent à Fès, du prélèvement jusqu'au résultat validé.",'يستقبلكم بفاس فريق من البيولوجيين والتقنيين والممرضات، من أخذ العينة إلى المصادقة على النتيجة.'],
 mT:['Nos automates','أجهزتنا الآلية'],mN:["Les dessins illustrent le type d'analyse, et non les appareils.",'الرسوم توضح نوع التحليل وليس الأجهزة.'],
 iT:['Démarche qualité ISO 15189','نهج الجودة ISO 15189'],iI:["Le laboratoire prépare son accréditation : procédures écrites, contrôles de qualité et suivi de chaque échantillon. L'accréditation n'est pas encore obtenue.",'يستعد المختبر للحصول على الاعتماد: مساطر مكتوبة، مراقبة الجودة وتتبع كل عينة. لم يتم الحصول على الاعتماد بعد.'],
 qT:['Questions fréquentes','أسئلة متكررة'],kT:['Venez nous voir','زورونا'],call:['Appeler','اتصال'],way:['Itinéraire','الطريق'],hT:['Horaires, sans interruption','أوقات العمل دون انقطاع'],hN:["Ouvert les jours fériés, sauf s'ils tombent un dimanche.",'مفتوح أيام العطل الرسمية، إلا إذا صادفت يوم الأحد.'],
-f1:["Laboratoire Bouayad d'analyses médicales, Fès",'مختبر بوعياد للتحاليل الطبية، فاس'],f2:['Prototype de démonstration, décembre 2026. Les consignes et la nomenclature doivent être validées par le biologiste avant la mise en ligne.','نموذج تجريبي، دجنبر 2026. يجب أن يصادق البيولوجي على التعليمات والمصنف قبل النشر.'],bp:['Préparer','التحضير']};
+vP:['Comptage anonyme : ville approximative et pays, sans adresse IP ni cookie publicitaire.','عدّ مجهول الهوية: المدينة التقريبية والبلد فقط، دون عنوان IP ولا ملفات تتبع إعلانية.'],f1:["Laboratoire Bouayad d'analyses médicales, Fès",'مختبر بوعياد للتحاليل الطبية، فاس'],f2:['Prototype de démonstration, décembre 2026. Les consignes et la nomenclature doivent être validées par le biologiste avant la mise en ligne.','نموذج تجريبي، دجنبر 2026. يجب أن يصادق البيولوجي على التعليمات والمصنف قبل النشر.'],bp:['Préparer','التحضير']};
 const TIPS=[
 [['Être à jeun','الصيام'],["Glycémie : 8 à 12 heures sans manger. Bilan lipidique : 12 heures. L'eau plate est autorisée. Pas de café, de thé, de jus ni de cigarette le matin.",'السكر: من 8 إلى 12 ساعة دون أكل. الدهون: 12 ساعة. يُسمح بالماء فقط. لا قهوة ولا شاي ولا عصير ولا تدخين في الصباح.']],
 [['Urines (ECBU)','فحص البول (ECBU)'],["De préférence les premières urines du matin. Lavez-vous les mains, faites une toilette intime, éliminez le premier jet, puis recueillez le milieu du jet dans le flacon stérile. Apportez-le dans l'heure.",'يُفضَّل بول الصباح الأول. اغسلوا اليدين، نظّفوا المنطقة الحساسة، تخلّصوا من الدفعة الأولى ثم اجمعوا منتصف البول في القارورة المعقّمة. أحضروها خلال ساعة.']],
@@ -297,13 +297,22 @@ function status(){const n=now(),t=H[n.d],on=t&&n.m>=t[0]&&n.m<t[1];$('open').cla
  if(on)s=X.on(hm(t[1]))[L];else{let k=n.d,j=0;if(!t||n.m>=t[1])do{k=(k+1)%7;j++}while(!H[k]);const w=j==0?["aujourd'hui",'اليوم']:j==1?['demain','غداً']:[DAYS[k][0].toLowerCase(),'يوم '+DAYS[k][1]];s=X.off([`${w[0]} à ${hm(450)}`,`${w[1]} على الساعة ${hm(450)}`])[L]}
  $('open').lastElementChild.textContent=s;
  $('hrs').innerHTML=DAYS.map((d,i)=>`<li class="${i==n.d?'now':''}"><span>${d[L]}</span><bdi>${H[i]?hm(H[i][0])+' – '+hm(H[i][1]):X.shut[L]}</bdi></li>`).join('')}
+// compteur de visites : une visite par appareil et par jour ; seuls la ville approximative et le pays sont gardés
+const CPT='https://laboratoire-bouayad-essai.netlify.app/api/visite',VILLES={Fes:['Fès','فاس'],'Fès':['Fès','فاس'],Casablanca:['Casablanca','الدار البيضاء'],Rabat:['Rabat','الرباط'],Meknes:['Meknès','مكناس'],Tangier:['Tanger','طنجة'],Marrakesh:['Marrakech','مراكش'],Marrakech:['Marrakech','مراكش'],Agadir:['Agadir','أكادير'],Oujda:['Oujda','وجدة'],Taza:['Taza','تازة'],Sefrou:['Sefrou','صفرو'],Kenitra:['Kénitra','القنيطرة'],Tetouan:['Tétouan','تطوان']};
+let V=null;
+function visits(){if(!V||!V.total)return;const lg=['fr','ar'][L];let dn;try{dn=new Intl.DisplayNames([lg],{type:'region'})}catch(e){}
+ const pays=c=>{if(!/^[A-Z]{2}$/.test(c))return['Lieu inconnu','مكان غير معروف'][L];try{return dn.of(c)}catch(e){return c}};
+ $('visN').textContent=V.total;$('visD').textContent=[`visite${V.total>1?'s':''} depuis le `,'زيارة منذ '][L]+String(V.depuis).split('-').reverse().join('/');
+ $('visL').replaceChildren(...V.lieux.slice(0,12).map(v=>{const li=document.createElement('li'),b=document.createElement('b'),n=VILLES[v.ville]?.[L]||v.ville;b.textContent=v.n;li.append((n?n+(L?'، ':', '):'')+pays(v.pays)+' ',b);return li}));$('vis').hidden=false}
+async function compter(){if(!/^https?:$/.test(location.protocol)||navigator.webdriver)return;const j=now().iso;let vu=false;try{vu=localStorage.getItem('lb-visite')==j}catch(e){}
+ try{const x=await fetch(CPT,{method:vu?'GET':'POST',credentials:'omit',referrerPolicy:'origin'});if(!x.ok)return;V=await x.json();if(!vu)try{localStorage.setItem('lb-visite',j)}catch(e){}visits()}catch(e){}}
 function all(){document.documentElement.lang=L?'ar':'fr';document.documentElement.dir=L?'rtl':'ltr';$('lang').textContent=L?'Français':'العربية';$('lang').lang=L?'fr':'ar';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][L]);$('q').placeholder=X.ph[L];$('q').ariaLabel=X.ph[L];
  $('chips').innerHTML=P.map((p,i)=>`<button type="button" data-p="${i}">${p[L]}</button>`).join('');
  $('tC').textContent=X.tc[L];$('tF').textContent=`${X.tf[L]} (${A.length})`;const fv=$('fam').value;$('fam').innerHTML=`<option value="">${X.af[L]}</option>`+Object.entries(FAM).map(([k,v])=>`<option value="${k}">${v[L]}</option>`).join('');$('fam').value=fv;
  $('tips').innerHTML=pair(TIPS);$('way').innerHTML=pair(WAY);$('disc').innerHTML=D.map(d=>`<li>${d[4]?`<img src="${d[4]}" alt="${d[0]}" loading="lazy">`:`<svg viewBox="0 0 256 176" aria-hidden="true"><rect width="256" height="176" fill="${ART[d[3]][0]}"/>${ART[d[3]][1]}</svg>`}<b><bdi>${d[0]}</bdi></b><span>${d[1+L]}</span></li>`).join('');
  $('faq').innerHTML=Q.map(([q,r],i)=>`<details ${i?'':'open'}><summary>${q[L]}</summary><p>${r[L]}</p></details>`).join('');
- $('ready').hidden=$('err').hidden=true;list();slip();status()}
+ $('ready').hidden=$('err').hidden=true;list();slip();status();visits()}
 $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Laboratoire Bouayad, avenue Moulay Rachid, route de Sefrou, Fès');
 $('jour').min=now().iso;
 $('lang').onclick=()=>{L=1-L;try{localStorage.setItem('lb-lang',L)}catch(e){}all()};
@@ -318,7 +327,7 @@ $('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),d=v('jour'),
  const m=[X.hi[L],`${T.fN[L]} : ${v('nom')}`,`${T.fT[L]} : ${v('tel')}`,`${T.fD[L]} : ${d.split('-').reverse().join('/')}`,`${T.fL[L]} : ${(dom?T.l1:T.l0)[L]}`,...(dom?[`${T.fA[L]} : ${v('adr')}`]:[]),...(sel.size?[`${X.an[L]} : ${[...sel].map(i=>A[i][L]).join(', ')}`]:[])].join('\n');
  const r=$('ready');r.replaceChildren(Object.assign(document.createElement('pre'),{textContent:m}),Object.assign(document.createElement('a'),{className:'btn wa',href:WA+encodeURIComponent(m),target:'_blank',rel:'noopener',textContent:X.send[L]}));r.hidden=false};
 try{L=+localStorage.getItem('lb-lang')||0}catch(e){}
-all();setInterval(status,60000);
+all();setInterval(status,60000);compter();
 const hot=window.claude?.hot,ids=['nom','tel','jour','lieu','adr'];
 hot?.snapshot?.(()=>({pick:[...sel],L,v:ids.map(i=>$(i).value)}));
 hot?.ready?.(d=>{if(d?.pick){sel.clear();d.pick.forEach(i=>A[i]&&sel.add(i));L=d.L;ids.forEach((i,n)=>$(i).value=d.v[n]);$('lieu').onchange();all()}});
