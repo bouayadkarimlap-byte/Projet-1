@@ -92,6 +92,9 @@ nav{display:flex;gap:2px;margin-inline-start:auto}nav a{padding:11px 10px;text-d
 #list input{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none}
 #list i{width:12px;height:30px;border-radius:3px 3px 6px 6px;flex:none;border:1px solid #0003}
 #list small{display:block;color:var(--mute);font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 0;border:2px solid var(--blue);border-radius:10px;overflow:hidden}.tabs button{min-height:50px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:16px;cursor:pointer;padding:6px}.tabs [aria-pressed=true]{background:var(--deep);color:#fff}
+#famB{margin-top:12px}#famB label{font-weight:500}#cnt{margin:12px 0 0}
+#list.long{max-height:640px;overflow-y:auto;padding:4px;margin-inline:-4px}
 .slip{background:var(--soft);border-radius:14px;padding:24px;position:sticky;top:90px}
 .slip .big{font-size:clamp(28px,3.2vw,38px);line-height:1.1;font-weight:600;margin:0 0 8px}[dir=rtl] .slip .big{line-height:1.4}
 .slip ul{list-style:none;padding:0;margin:16px 0}.slip li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.slip li b{white-space:nowrap;font-weight:500}
@@ -102,10 +105,13 @@ nav{display:flex;gap:2px;margin-inline-start:auto}nav a{padding:11px 10px;text-d
 </style>
 <section class="band" id="preparer"><div class="wrap">
 <h2 data-t="pT">Préparez votre venue</h2>
-<p data-t="pI">Cochez les analyses écrites sur votre ordonnance. Les boutons cochent un bilan entier.</p>
+<p data-t="pI">Cochez les analyses écrites sur votre ordonnance. Les boutons cochent un bilan entier ; la recherche porte sur toute la nomenclature.</p>
 <div class="prep"><div>
-<input id="q" type="search" autocomplete="off" aria-label="Rechercher une analyse" placeholder="Rechercher : glycémie, NFS, TSH…">
+<input id="q" type="search" autocomplete="off" aria-label="Rechercher une analyse" placeholder="Rechercher un nom ou un code : NFS, ferritine, B118…">
 <div class="chips" id="chips"></div>
+<div class="tabs"><button type="button" id="tC" aria-pressed="true"></button><button type="button" id="tF" aria-pressed="false"></button></div>
+<div id="famB" hidden><label for="fam" data-t="famL">Famille d'analyses</label><select id="fam"></select></div>
+<p class="note" id="cnt" hidden></p>
 <div id="list"></div><p class="note" id="none" hidden data-t="none">Aucune analyse trouvée. Envoyez-nous votre ordonnance sur WhatsApp.</p>
 </div>
 <aside class="slip" aria-live="polite" id="slip"></aside>
@@ -181,6 +187,7 @@ footer{background:var(--night);color:#d3e3f3;padding:26px max(5vw,16px) 96px;fon
 <footer><p data-t="f1">Laboratoire Bouayad d'analyses médicales, Fès</p><p data-t="f2">Prototype de démonstration, décembre 2026. Les consignes et la nomenclature doivent être validées par le biologiste avant la mise en ligne.</p></footer>
 <div class="bar"><a href="tel:+212651240942" data-t="call">Appeler</a><a href="#preparer" data-t="bp">Préparer</a><a href="https://wa.me/212651240942" target="_blank" rel="noopener">WhatsApp</a></div>
 
+<script src="nomenclature.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),WA='https://wa.me/212651240942?text=';
@@ -193,7 +200,7 @@ const A=[
 ['Cholestérol total','الكوليسترول الكلي',30,12,'#d99a14','lipide',0,'B106'],
 ['Cholestérol HDL','الكوليسترول HDL',50,12,'#d99a14','lipide bon',0,'B108'],
 ['Cholestérol LDL','الكوليسترول LDL',50,12,'#d99a14','lipide mauvais',0,'B109'],
-['Triglycérides','الدهون الثلاثية',50,12,'#d99a14','lipide',0,'B134'],
+['Triglycérides','الدهون الثلاثية',60,12,'#d99a14','lipide',0,'B134'],
 ['Créatinine','الكرياتينين',30,0,'#d99a14','rein dfg',0,'B111'],
 ['Urée','اليوريا',30,0,'#d99a14','rein',0,'B135'],
 ['Acide urique','حمض البوليك',30,0,'#d99a14','goutte',0,'B100'],
@@ -209,6 +216,10 @@ const A=[
 ['PSA, prostate','مستضد البروستاتا PSA',300,0,'#d99a14','',0,'B361'],
 ['ECBU, urines','فحص البول ECBU',90,0,'#e8d36a','infection urinaire',1,'B241'],
 ['Coproculture, selles','زرع البراز',100,0,'#8b5e34','',2,'B255']];
+// actes de la nomenclature officielle ajoutés après les analyses courantes ; jeûne -1 = préparation à confirmer
+const COMMON=A.length,FAM={C:['Biochimie','الكيمياء الحيوية'],H:['Hormones et vitamines','الهرمونات والفيتامينات'],E:['Sang et coagulation','الدم والتخثر'],M:['Microbiologie et fertilité','الأحياء الدقيقة والخصوبة'],S:['Sérologie, immunologie, marqueurs','الأمصال والمناعة والواسمات'],G:['Génétique et analyses spécialisées','الوراثة والتحاليل المتخصصة']};
+{const had=Object.fromEntries(A.map(a=>[a[7],a]));for(const[c,n,b,f]of window.NABM||[])had[c]?had[c][8]=f:A.push([n,n,b,-1,'#9fb4c8','',0,c,f])}
+let full=false;
 const P=[['Bilan courant','تحاليل عادية',[0,2,3,4,5,6,7]],['Diabète','السكري',[0,1,7]],['Foie','الكبد',[10,11]],['Thyroïde','الغدة الدرقية',[16]],['Tout effacer','مسح الكل',[]]];
 const sel=new Set();
 const T={brand:['Laboratoire Bouayad','مختبر بوعياد'],n1:['Préparer ma venue','التحضير للزيارة'],n2:['Consignes','التعليمات'],n3:['Rendez-vous','موعد'],n4:['Résultats','النتائج'],n5:['Le laboratoire','المختبر'],n6:['Contact','اتصل بنا'],
@@ -216,7 +227,8 @@ h1:["Laboratoire Bouayad d'analyses médicales, à Fès",'مختبر بوعيا�
 lead:["Choisissez vos analyses : vous saurez s'il faut venir à jeun, quelle est leur cotation dans la nomenclature, et vous pourrez demander un rendez-vous sur WhatsApp.",'اختاروا تحاليلكم لتعرفوا هل يجب الصيام، وما هو رمزها ومعاملها في المصنف الرسمي، ثم اطلبوا موعداً عبر واتساب.'],
 rdv:['Demander un rendez-vous','طلب موعد'],addr:['3, avenue Moulay Rachid, route de Sefrou, Fès','3، شارع مولاي رشيد، طريق صفرو، فاس'],
 vT:['Découvrez le laboratoire en 55 secondes','اكتشفوا المختبر في 55 ثانية'],v1:['Être précis','الدقة'],v1d:['Pour chaque analyse, dans chaque discipline.','في كل تحليل وفي كل تخصص.'],v2:['Être clair','الوضوح'],v2d:['Dans chaque résultat, sur place ou par e-mail.','في كل نتيجة، في المختبر أو عبر البريد الإلكتروني.'],v3:['Être proche','القرب'],v3d:['Jusque chez vous, pour un prélèvement sur appel.','نأتي إليكم لأخذ العينة عند الاتصال.'],vN:['Film en français, avec le son.','الفيلم باللغة الفرنسية مع الصوت.'],
-pT:['Préparez votre venue','حضّروا زيارتكم'],pI:['Cochez les analyses écrites sur votre ordonnance. Les boutons cochent un bilan entier.','ضعوا علامة على التحاليل المكتوبة في الوصفة الطبية. الأزرار تختار مجموعة كاملة من التحاليل.'],
+pT:['Préparez votre venue','حضّروا زيارتكم'],pI:['Cochez les analyses écrites sur votre ordonnance. Les boutons cochent un bilan entier ; la recherche porte sur toute la nomenclature.','ضعوا علامة على التحاليل المكتوبة في الوصفة الطبية. الأزرار تختار مجموعة كاملة من التحاليل، والبحث يشمل المصنف الكامل.'],
+famL:["Famille d'analyses",'صنف التحاليل'],
 none:['Aucune analyse trouvée. Envoyez-nous votre ordonnance sur WhatsApp.','لم يتم العثور على أي تحليل. أرسلوا لنا الوصفة عبر واتساب.'],
 cT:['Les consignes avant un prélèvement','التعليمات قبل أخذ العينة'],never:["N'arrêtez jamais un traitement sans l'avis de votre médecin. Dites-nous quels médicaments vous prenez, et à quelle heure.",'لا توقفوا أي علاج دون استشارة طبيبكم. أخبرونا بالأدوية التي تتناولونها وبوقت تناولها.'],
 rT:['Demandez un rendez-vous','اطلبوا موعداً'],rI:['Remplissez le formulaire : il prépare un message que vous envoyez vous-même au laboratoire sur WhatsApp. Nous vous répondons pour confirmer.','املؤوا الاستمارة: ستُحضَّر رسالة ترسلونها بأنفسكم إلى المختبر عبر واتساب، ثم نجيبكم لتأكيد الموعد.'],
@@ -244,8 +256,8 @@ const Q=[
 [['Que veut dire « B30 × 1,10 » ?','ماذا يعني « B30 × 1,10 »؟'],["B30 est le coefficient de l'analyse dans la nomenclature marocaine. 1,10 est la valeur du B dans la convention CNSS / CNOPS / AMO. L'accueil vous renseigne à partir de votre ordonnance.",'B30 هو معامل التحليل في المصنف المغربي، و1,10 هي قيمة B في اتفاقية CNSS / CNOPS / AMO. يقدم لكم الاستقبال المعلومات حسب وصفتكم.']],
 [['Venez-vous prélever à la maison ?','هل تأخذون العينات في المنزل؟'],['Oui, sur appel. Indiquez votre adresse et le nombre de personnes à prélever.','نعم، عند الاتصال. أعطونا العنوان وعدد الأشخاص.']],
 [['Êtes-vous ouverts les jours fériés ?','هل المختبر مفتوح أيام العطل؟'],["Oui, sauf si le jour férié tombe un dimanche.",'نعم، إلا إذا صادف يوم العطلة يوم الأحد.']]];
-const X={jeun:h=>[`Venez à jeun depuis ${h} heures`,`صوموا ${h} ساعة قبل المجيء`],libre:['Pas besoin d\'être à jeun','لا حاجة للصيام'],vide:['Choisissez vos analyses','اختاروا تحاليلكم'],videT:["Cochez au moins une analyse pour voir la préparation et la nomenclature.",'ضعوا علامة على تحليل واحد على الأقل.'],eau:["L'eau plate est autorisée. En cas de diabète traité ou de grossesse, demandez-nous conseil avant de jeûner.",'يُسمح بالماء. في حالة علاج السكري أو الحمل، استشيرونا قبل الصيام.'],ur:["Flacon stérile à retirer au laboratoire.",'قارورة معقّمة تُسلَّم من المختبر.'],se:['Pot stérile à retirer au laboratoire.','علبة معقّمة تُسلَّم من المختبر.'],tot:['Total nomenclature','مجموع المعاملات'],est:['Nomenclature des actes de biologie médicale, convention CNSS / CNOPS / AMO.','المصنف الرسمي لأعمال البيولوجيا الطبية، اتفاقية CNSS / CNOPS / AMO.'],go:['Demander un rendez-vous avec ces analyses','طلب موعد لهذه التحاليل'],s0:['sans jeûne','بدون صيام'],s1:h=>[`à jeun ${h} h`,`صيام ${h} س`],
-e1:['Indiquez votre nom et votre téléphone.','اكتبوا الاسم ورقم الهاتف.'],e2:['Choisissez une date à partir d\'aujourd\'hui.','اختاروا تاريخاً ابتداءً من اليوم.'],e3:['Le laboratoire est fermé le dimanche. Choisissez un autre jour.','المختبر مغلق يوم الأحد. اختاروا يوماً آخر.'],e4:['Indiquez votre adresse pour le prélèvement à domicile.','اكتبوا العنوان لأخذ العينة في المنزل.'],send:['Ouvrir WhatsApp et envoyer','فتح واتساب والإرسال'],hi:['Bonjour, je souhaite un rendez-vous.','السلام عليكم، أريد حجز موعد.'],an:['Analyses','التحاليل'],on:h=>[`Ouvert maintenant, jusqu'à ${h}`,`مفتوح الآن إلى غاية ${h}`],off:h=>[`Fermé. Ouvre ${h[0]}`,`مغلق. يفتح ${h[1]}`],ph:['Rechercher : glycémie, NFS, TSH…','ابحثوا: السكر، تعداد الدم، TSH…'],shut:['Fermé','مغلق']};
+const X={ask:['préparation : nous demander','التحضير: اسألونا'],conf:['Préparation à confirmer','التحضير يحتاج إلى تأكيد'],unk:['Certaines analyses choisies peuvent demander une préparation particulière, ou ne pas être réalisées sur place. Demandez-nous avant de venir.','بعض التحاليل المختارة قد تتطلب تحضيراً خاصاً أو قد لا تُنجز في المختبر. اسألونا قبل المجيء.'],n:n=>[n+(n>1?' analyses':' analyse'),'عدد التحاليل: '+n],tc:['Analyses courantes','التحاليل الشائعة'],tf:['Toute la nomenclature','المصنف الكامل'],af:['Toutes les familles','كل الأصناف'],jeun:h=>[`Venez à jeun depuis ${h} heures`,`صوموا ${h} ساعة قبل المجيء`],libre:['Pas besoin d\'être à jeun','لا حاجة للصيام'],vide:['Choisissez vos analyses','اختاروا تحاليلكم'],videT:["Cochez au moins une analyse pour voir la préparation et la nomenclature.",'ضعوا علامة على تحليل واحد على الأقل.'],eau:["L'eau plate est autorisée. En cas de diabète traité ou de grossesse, demandez-nous conseil avant de jeûner.",'يُسمح بالماء. في حالة علاج السكري أو الحمل، استشيرونا قبل الصيام.'],ur:["Flacon stérile à retirer au laboratoire.",'قارورة معقّمة تُسلَّم من المختبر.'],se:['Pot stérile à retirer au laboratoire.','علبة معقّمة تُسلَّم من المختبر.'],tot:['Total nomenclature','مجموع المعاملات'],est:['Nomenclature des actes de biologie médicale, convention CNSS / CNOPS / AMO.','المصنف الرسمي لأعمال البيولوجيا الطبية، اتفاقية CNSS / CNOPS / AMO.'],go:['Demander un rendez-vous avec ces analyses','طلب موعد لهذه التحاليل'],s0:['sans jeûne','بدون صيام'],s1:h=>[`à jeun ${h} h`,`صيام ${h} س`],
+e1:['Indiquez votre nom et votre téléphone.','اكتبوا الاسم ورقم الهاتف.'],e2:['Choisissez une date à partir d\'aujourd\'hui.','اختاروا تاريخاً ابتداءً من اليوم.'],e3:['Le laboratoire est fermé le dimanche. Choisissez un autre jour.','المختبر مغلق يوم الأحد. اختاروا يوماً آخر.'],e4:['Indiquez votre adresse pour le prélèvement à domicile.','اكتبوا العنوان لأخذ العينة في المنزل.'],send:['Ouvrir WhatsApp et envoyer','فتح واتساب والإرسال'],hi:['Bonjour, je souhaite un rendez-vous.','السلام عليكم، أريد حجز موعد.'],an:['Analyses','التحاليل'],on:h=>[`Ouvert maintenant, jusqu'à ${h}`,`مفتوح الآن إلى غاية ${h}`],off:h=>[`Fermé. Ouvre ${h[0]}`,`مغلق. يفتح ${h[1]}`],ph:['Rechercher un nom ou un code : NFS, ferritine, B118…','ابحثوا بالاسم أو الرمز: NFS، ferritine، B118…'],shut:['Fermé','مغلق']};
 const DAYS=[['Lundi','الاثنين'],['Mardi','الثلاثاء'],['Mercredi','الأربعاء'],['Jeudi','الخميس'],['Vendredi','الجمعة'],['Samedi','السبت'],['Dimanche','الأحد']];
 const H=[[450,1110],[450,1110],[450,1110],[450,1110],[450,1110],[450,900],null];
 const hm=m=>L?`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`:`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}`;
@@ -254,12 +266,18 @@ const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const nom=b=>`<bdi dir="ltr">B${b} × 1,10</bdi>`;
 const pair=(a,h)=>a.map(([t,p])=>`<div><h3>${t[L]}</h3><p>${p[L]}</p></div>`).join('');
 
-function list(){const q=plain($('q').value.trim());let n=0;
- $('list').innerHTML=A.map((a,i)=>{const ok=!q||plain(a[0]+' '+a[1]+' '+a[5]).includes(q);n+=ok;return `<label ${ok?'':'hidden'}><input type="checkbox" id="a${i}" data-k="${i}" ${sel.has(i)?'checked':''}><i style="background:linear-gradient(${a[4]} 32%,#f4f8fc 32%)"></i><span>${a[L]}<small>${a[7]} · ${a[3]?X.s1(a[3])[L]:X.s0[L]}</small></span></label>`}).join('');$('none').hidden=n>0}
+const prepa=h=>h<0?X.ask[L]:h?X.s1(h)[L]:X.s0[L];
+function list(){const q=plain($('q').value.trim()),f=$('fam').value;
+ const hit=A.map((a,i)=>[a,i]).filter(([a,i])=>q?plain(a[7]+' '+a[0]+' '+a[1]+' '+a[5]).includes(q):full?(!f||a[8]==f):i<COMMON);
+ if(full&&!q)hit.sort((x,y)=>x[0][7].slice(1)-y[0][7].slice(1));
+ $('list').className=hit.length>40?'long':'';
+ $('list').innerHTML=hit.map(([a,i])=>`<label><input type="checkbox" id="a${i}" data-k="${i}" ${sel.has(i)?'checked':''}>${i<COMMON?`<i style="background:linear-gradient(${a[4]} 32%,#f4f8fc 32%)"></i>`:''}<span><bdi>${a[L]}</bdi><small><bdi>${a[7]}</bdi> · ${nom(a[2])} · ${prepa(a[3])}</small></span></label>`).join('');
+ $('none').hidden=hit.length>0;$('cnt').hidden=!(full||q);$('cnt').textContent=X.n(hit.length)[L];$('famB').hidden=!full||!!q;
+ $('tC').ariaPressed=String(!full);$('tF').ariaPressed=String(full)}
 function slip(){const s=[...sel].sort((x,y)=>x-y).map(i=>A[i]);
  if(!s.length){$('slip').innerHTML=`<p class="big">${X.vide[L]}</p><p>${X.videT[L]}</p>`;return}
- const h=Math.max(...s.map(a=>a[3])),t=s.reduce((n,a)=>n+a[2],0);
- $('slip').innerHTML=`<p class="big">${h?X.jeun(h)[L]:X.libre[L]}</p>${h?`<p>${X.eau[L]}</p>`:''}${s.some(a=>a[6]==1)?`<p>${X.ur[L]}</p>`:''}${s.some(a=>a[6]==2)?`<p>${X.se[L]}</p>`:''}<ul>${s.map(a=>`<li><span>${a[L]}<small>${a[7]}</small></span><b>${nom(a[2])}</b></li>`).join('')}</ul><div class="sum"><span>${X.tot[L]}</span><b>${nom(t)}</b></div><a class="btn" href="#rdv">${X.go[L]}</a><p class="note" style="margin:0">${X.est[L]}</p>`}
+ const h=Math.max(...s.map(a=>a[3])),unk=s.some(a=>a[3]<0),t=s.reduce((n,a)=>n+a[2],0);
+ $('slip').innerHTML=`<p class="big">${h>0?X.jeun(h)[L]:unk?X.conf[L]:X.libre[L]}</p>${h>0?`<p>${X.eau[L]}</p>`:''}${unk?`<p>${X.unk[L]}</p>`:''}${s.some(a=>a[6]==1)?`<p>${X.ur[L]}</p>`:''}${s.some(a=>a[6]==2)?`<p>${X.se[L]}</p>`:''}<ul>${s.map(a=>`<li><span>${a[L]}<small>${a[7]}</small></span><b>${nom(a[2])}</b></li>`).join('')}</ul><div class="sum"><span>${X.tot[L]}</span><b>${nom(t)}</b></div><a class="btn" href="#rdv">${X.go[L]}</a><p class="note" style="margin:0">${X.est[L]}</p>`}
 function status(){const n=now(),t=H[n.d],on=t&&n.m>=t[0]&&n.m<t[1];$('open').className='open'+(on?' on':'');let s;
  if(on)s=X.on(hm(t[1]))[L];else{let k=n.d,j=0;if(!t||n.m>=t[1])do{k=(k+1)%7;j++}while(!H[k]);const w=j==0?["aujourd'hui",'اليوم']:j==1?['demain','غداً']:[DAYS[k][0].toLowerCase(),'يوم '+DAYS[k][1]];s=X.off([`${w[0]} à ${hm(450)}`,`${w[1]} على الساعة ${hm(450)}`])[L]}
  $('open').lastElementChild.textContent=s;
@@ -267,6 +285,7 @@ function status(){const n=now(),t=H[n.d],on=t&&n.m>=t[0]&&n.m<t[1];$('open').cla
 function all(){document.documentElement.lang=L?'ar':'fr';document.documentElement.dir=L?'rtl':'ltr';$('lang').textContent=L?'Français':'العربية';$('lang').lang=L?'fr':'ar';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][L]);$('q').placeholder=X.ph[L];$('q').ariaLabel=X.ph[L];
  $('chips').innerHTML=P.map((p,i)=>`<button type="button" data-p="${i}">${p[L]}</button>`).join('');
+ $('tC').textContent=X.tc[L];$('tF').textContent=`${X.tf[L]} (${A.length})`;const fv=$('fam').value;$('fam').innerHTML=`<option value="">${X.af[L]}</option>`+Object.entries(FAM).map(([k,v])=>`<option value="${k}">${v[L]}</option>`).join('');$('fam').value=fv;
  $('tips').innerHTML=pair(TIPS);$('way').innerHTML=pair(WAY);$('disc').innerHTML=D.map(d=>`<li>${d[3]?`<img src="${d[3]}" alt="${d[0]}" loading="lazy">`:''}<b><bdi>${d[0]}</bdi></b><span>${d[1+L]}</span></li>`).join('');
  $('faq').innerHTML=Q.map(([q,r],i)=>`<details ${i?'':'open'}><summary>${q[L]}</summary><p>${r[L]}</p></details>`).join('');
  $('ready').hidden=$('err').hidden=true;list();slip();status()}
@@ -274,9 +293,9 @@ $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURICompon
 $('jour').min=now().iso;
 $('lang').onclick=()=>{L=1-L;try{localStorage.setItem('lb-lang',L)}catch(e){}all()};
 $('medal').onclick=()=>$('medal').classList.toggle('stop');
-$('q').oninput=list;
+$('q').oninput=$('fam').onchange=list;$('tC').onclick=()=>{full=false;$('q').value='';list()};$('tF').onclick=()=>{full=true;$('q').value='';list()};
 $('list').onchange=e=>{const k=+e.target.dataset.k;e.target.checked?sel.add(k):sel.delete(k);slip()};
-$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel.clear();P[b.dataset.p][2].forEach(i=>sel.add(i));$('q').value='';list();slip()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel.clear();P[b.dataset.p][2].forEach(i=>sel.add(i));$('q').value='';full=false;list();slip()};
 $('lieu').onchange=()=>{$('adrB').hidden=$('lieu').value!='1'};
 $('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),d=v('jour'),dom=v('lieu')=='1';
  const er=!v('nom')||!/\d{6,}/.test(v('tel').replace(/\D/g,''))?X.e1:!d||d<now().iso?X.e2:new Date(d+'T12:00').getDay()==0?X.e3:dom&&!v('adr')?X.e4:null;
@@ -287,7 +306,7 @@ try{L=+localStorage.getItem('lb-lang')||0}catch(e){}
 all();setInterval(status,60000);
 const hot=window.claude?.hot,ids=['nom','tel','jour','lieu','adr'];
 hot?.snapshot?.(()=>({pick:[...sel],L,v:ids.map(i=>$(i).value)}));
-hot?.ready?.(d=>{if(d?.pick){sel.clear();d.pick.forEach(i=>sel.add(i));L=d.L;ids.forEach((i,n)=>$(i).value=d.v[n]);$('lieu').onchange();all()}});
+hot?.ready?.(d=>{if(d?.pick){sel.clear();d.pick.forEach(i=>A[i]&&sel.add(i));L=d.L;ids.forEach((i,n)=>$(i).value=d.v[n]);$('lieu').onchange();all()}});
 }
 </script>
 </body></html>
