@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratoire Bouayad, version d'essai</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Prototype de site web bilingue français et arabe pour le Laboratoire Bouayad d'analyses médicales à Fès. Le patient choisit ses analyses, voit s'il doit être à jeun, voit le code et la cotation B de chaque analyse et prépare une demande de rendez-vous par WhatsApp. Page illustrée en bleu et rouge avec le logo au microscope dans un médaillon de zellige, un film de présentation de 55 secondes, consignes, résultats, questions fréquentes, horaires et contact.">
+<link rel="icon" href="logo-petit.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071424);--ink:light-dark(#0b2036,#eaf2fb);--mute:light-dark(#47596d,#a8bcd1);--blue:light-dark(#015196,#7dbdf5);--deep:light-dark(#015196,#0a3157);--night:light-dark(#052c52,#04101e);--soft:light-dark(#e9f2fb,#0d2239);--line:light-dark(#c6d7e8,#26415d);--card:light-dark(#fff,#0f2740);--red:#d80810;--gold:#e0b64f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,Tajawal,system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:Tajawal,Jost,system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;text-wrap:balance;font-weight:600}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px;line-height:1.25}
+[dir=rtl] :is(h1,h2,h3){line-height:1.35;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}a{color:inherit}img{max-width:100%}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.wrap{max-width:1200px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:10px;border:2px solid transparent;background:var(--red);color:#fff;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
+.btn.w{background:#fff;color:#015196}.btn.o{background:none;border-color:#ffffff80;color:#fff}.btn.wa{background:#0f7a45}
+:is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.note{font-size:15px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p style="margin:0;max-width:none;background:#052c52;color:#fff;text-align:center;padding:8px 16px;font-size:15px">Version d'essai, contenu en cours de validation · <span lang="ar" dir="rtl">نسخة تجريبية، المحتوى قيد المصادقة</span></p>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;padding:9px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:19px;line-height:1.1;flex:none}
+.brand img{width:58px;height:58px}
+nav{display:flex;gap:2px;margin-inline-start:auto}nav a{padding:11px 10px;text-decoration:none;font-weight:500;font-size:16px;border-radius:8px;white-space:nowrap}nav a:hover{background:var(--soft)}
+#lang{min-width:92px;min-height:44px;border:2px solid var(--blue);border-radius:10px;background:none;color:var(--blue);font:600 16px Tajawal,Jost,sans-serif;cursor:pointer}
+@media(max-width:1020px){nav{display:none}#lang{margin-inline-start:auto}}
+</style>
+<header><div class="wrap">
+<a class="brand" href="#accueil"><img src="logo-petit.png" alt="" width="58" height="58"><span data-t="brand">Laboratoire Bouayad</span></a>
+<nav><a href="#preparer" data-t="n1">Préparer ma venue</a><a href="#consignes" data-t="n2">Consignes</a><a href="#rdv" data-t="n3">Rendez-vous</a><a href="#resultats" data-t="n4">Résultats</a><a href="#labo" data-t="n5">Le laboratoire</a><a href="#contact" data-t="n6">Contact</a></nav>
+<button id="lang" type="button" lang="ar">العربية</button>
+</div></header>
+
+<style>
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding:0 max(5vw,16px);max-width:1360px}
+.hero .txt{padding-block:clamp(36px,6vw,84px);align-self:center}.hero p{font-size:19px;color:#dcebf9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.open{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:17px;margin-bottom:18px}.open i{width:12px;height:12px;border-radius:50%;background:#ffb3b3;flex:none}.open.on i{background:#5fe39b}
+.medal{display:block;width:min(100%,540px);height:auto;margin:clamp(28px,4vw,56px) auto;align-self:center;filter:drop-shadow(0 18px 30px #00000040)}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero .txt{padding-bottom:0}.medal{width:min(78vw,340px);margin:20px auto 36px}}
+</style>
+<section class="hero" id="accueil"><div class="wrap">
+<div class="txt">
+<div class="open" id="open"><i></i><span>Lundi au vendredi 7h30–18h30, samedi 7h30–15h</span></div>
+<h1 data-t="h1">Laboratoire Bouayad d'analyses médicales, à Fès</h1>
+<p data-t="lead">Choisissez vos analyses : vous saurez s'il faut venir à jeun, quelle est leur cotation dans la nomenclature, et vous pourrez demander un rendez-vous sur WhatsApp.</p>
+<div class="cta"><a class="btn" href="#preparer" data-t="n1">Préparer ma venue</a><a class="btn w" href="#rdv" data-t="rdv">Demander un rendez-vous</a></div>
+<p style="font-size:17px;margin:0" data-t="addr">3, avenue Moulay Rachid, route de Sefrou, Fès</p>
+</div>
+<img class="medal" src="logo-zellige.png" width="1000" height="1000" alt="Logo du Laboratoire Bouayad entouré de zellige">
+</div></section>
+
+<style>
+#film{background:var(--soft)}
+.film{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,340px);gap:clamp(28px,6vw,96px);align-items:center;justify-content:space-between}
+.film video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#efece2;box-shadow:0 18px 40px #052c5233}
+.goals{list-style:none;margin:0 0 22px;padding:0;max-width:560px}.goals li{padding:14px 0;border-top:1px solid var(--line)}.goals b{display:block;font-size:24px;font-weight:600;color:var(--blue)}
+@media(max-width:760px){.film{grid-template-columns:minmax(0,1fr)}.film video{max-width:340px;margin:auto}}
+</style>
+<section class="band" id="film"><div class="wrap film">
+<div><h2 data-t="vT">Découvrez le laboratoire en 55 secondes</h2>
+<ul class="goals"><li><b data-t="v1">Être précis</b><span data-t="v1d">Pour chaque analyse, dans chaque discipline.</span></li><li><b data-t="v2">Être clair</b><span data-t="v2d">Dans chaque résultat, sur place ou par e-mail.</span></li><li><b data-t="v3">Être proche</b><span data-t="v3d">Jusque chez vous, pour un prélèvement sur appel.</span></li></ul>
+<p class="note" style="margin:0" data-t="vN">Film en français, avec le son.</p></div>
+<video id="vid" controls playsinline preload="none" poster="film.jpg" aria-label="Film de présentation du laboratoire"><source src="film.mp4" type="video/mp4"></video>
+</div></section>
+
+<style>
+.prep{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:14px}
+#list label{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;line-height:1.25}
+#list label:has(:checked){background:var(--soft);border-color:var(--blue)}
+#list input{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none}
+#list i{width:12px;height:30px;border-radius:3px 3px 6px 6px;flex:none;border:1px solid #0003}
+#list small{display:block;color:var(--mute);font-size:14px}
+.slip{background:var(--soft);border-radius:14px;padding:24px;position:sticky;top:90px}
+.slip .big{font-size:clamp(28px,3.2vw,38px);line-height:1.1;font-weight:600;margin:0 0 8px}[dir=rtl] .slip .big{line-height:1.4}
+.slip ul{list-style:none;padding:0;margin:16px 0}.slip li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.slip li b{white-space:nowrap;font-weight:500}
+.sum{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600;font-size:19px}.slip li small{display:block;color:var(--mute);font-size:14px}.sum b{font-size:26px;white-space:nowrap}
+.slip .btn{width:100%;margin:16px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.chips button:hover{background:var(--soft)}
+@media(max-width:860px){.prep{grid-template-columns:minmax(0,1fr)}.slip{position:static}}
+</style>
+<section class="band" id="preparer"><div class="wrap">
+<h2 data-t="pT">Préparez votre venue</h2>
+<p data-t="pI">Cochez les analyses écrites sur votre ordonnance. Les boutons cochent un bilan entier.</p>
+<div class="prep"><div>
+<input id="q" type="search" autocomplete="off" aria-label="Rechercher une analyse" placeholder="Rechercher : glycémie, NFS, TSH…">
+<div class="chips" id="chips"></div>
+<div id="list"></div><p class="note" id="none" hidden data-t="none">Aucune analyse trouvée. Envoyez-nous votre ordonnance sur WhatsApp.</p>
+</div>
+<aside class="slip" aria-live="polite" id="slip"></aside>
+</div></div></section>
+
+<style>
+#consignes{background:var(--soft)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px 40px;margin-top:28px}
+.tips div{border-top:3px solid var(--blue);padding-top:14px}.tips p{margin:0}
+.never{margin-top:32px;background:var(--red);color:#fff;border-radius:12px;padding:20px 24px;font-size:18px}.never p{margin:0;max-width:80ch}
+</style>
+<section class="band" id="consignes"><div class="wrap"><h2 data-t="cT">Les consignes avant un prélèvement</h2><div class="tips" id="tips"></div><div class="never"><p data-t="never">N'arrêtez jamais un traitement sans l'avis de votre médecin. Dites-nous quels médicaments vous prenez, et à quelle heure.</p></div></div></section>
+
+<style>
+#rdv{background:var(--deep);color:#fff}
+.rdv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+#rdv p{color:#dcebf9}#rdv form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:var(--card);color:var(--ink);border-radius:14px;padding:24px}
+#rdv form>*{grid-column:1/-1}#rdv form .h{grid-column:auto}#rdv label{font-weight:500;display:block;margin-bottom:4px}
+.home{border-top:1px solid #ffffff55;margin-top:28px;padding-top:22px}
+#err{color:light-dark(#b3000c,#ff9a9e)!important;margin:0;font-weight:500}#ready{background:var(--soft);border-radius:10px;padding:16px}#ready pre{white-space:pre-wrap;font:inherit;margin:0 0 14px}#ready .btn{width:100%}#rdv form .note{color:var(--mute);margin:0}
+@media(max-width:860px){.rdv{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){#rdv form .h{grid-column:1/-1}}
+</style>
+<section class="band" id="rdv"><div class="wrap rdv">
+<div><h2 data-t="rT">Demandez un rendez-vous</h2><p data-t="rI">Remplissez le formulaire : il prépare un message que vous envoyez vous-même au laboratoire sur WhatsApp. Nous vous répondons pour confirmer.</p>
+<div class="home"><h3 data-t="dT">Prélèvement à domicile, sur appel</h3><p data-t="dI">Appelez-nous ou choisissez « À domicile » dans le formulaire, avec votre adresse.</p><a class="btn o" href="tel:+212651240942"><bdi>06 51 24 09 42</bdi></a></div></div>
+<form id="f" novalidate>
+<div><label for="nom" data-t="fN">Nom et prénom</label><input id="nom" autocomplete="name"></div>
+<div class="h"><label for="tel" data-t="fT">Téléphone</label><input id="tel" type="tel" autocomplete="tel"></div>
+<div class="h"><label for="jour" data-t="fD">Date souhaitée</label><input id="jour" type="date"></div>
+<div><label for="lieu" data-t="fL">Lieu du prélèvement</label><select id="lieu"><option value="0" data-t="l0">Au laboratoire</option><option value="1" data-t="l1">À domicile</option></select></div>
+<div id="adrB" hidden><label for="adr" data-t="fA">Adresse à domicile</label><textarea id="adr" rows="2"></textarea></div>
+<p id="err" role="alert" hidden></p>
+<button class="btn wa" data-t="fB">Préparer mon message WhatsApp</button>
+<div id="ready" hidden></div>
+<p class="note" data-t="fP">Ce site n'enregistre pas vos informations sur un serveur.</p>
+</form></div></section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px)}
+.way{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px}.way div{border-inline-start:1px solid var(--line);padding-inline-start:20px}.way p{margin:0}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="resultats"><div class="wrap res"><div><h2 data-t="sT">Recevez vos résultats</h2><p data-t="sI">Vos résultats sont couverts par le secret médical. Montrez-les à votre médecin : lui seul peut les interpréter avec votre état de santé.</p></div><div class="way" id="way"></div></div></section>
+
+<style>
+#labo{background:var(--night);color:#fff}#labo p{color:#d3e3f3}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.disc{list-style:none;margin:0;padding:0;font-size:clamp(20px,2.2vw,25px);font-weight:500}.disc li{padding:12px 0;border-bottom:1px solid #ffffff30;display:flex;justify-content:space-between;gap:16px;align-items:baseline}.disc small{font-size:15px;color:#b9d0e6;font-weight:400;text-align:end}
+.iso{border:1px solid var(--gold);border-radius:12px;padding:20px;margin-top:26px}.iso p{margin:0}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="labo"><div class="wrap lab"><div><h2 data-t="lT">Un laboratoire privé, dirigé par le Dr Karim Bouayad</h2><p data-t="lI">Biologistes, techniciens et infirmières préleveuses vous accueillent à Fès, du prélèvement jusqu'au résultat validé.</p><div class="iso"><h3 data-t="iT">Démarche qualité ISO 15189</h3><p data-t="iI">Le laboratoire prépare son accréditation : procédures écrites, contrôles de qualité et suivi de chaque échantillon. L'accréditation n'est pas encore obtenue.</p></div></div><ul class="disc" id="disc"></ul></div></section>
+
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:clamp(20px,4vw,64px)}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:56px;padding:15px 0;font-weight:600;font-size:18px}details p{padding-bottom:6px}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap faq"><h2 data-t="qT">Questions fréquentes</h2><div id="faq"></div></div></section>
+
+<style>
+#contact{background:var(--soft)}.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px 56px}
+.hrs{margin:0;padding:0;list-style:none}.hrs li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line)}.hrs .now{background:var(--deep);color:#fff;border-radius:8px;font-weight:600}
+.num{font-size:clamp(30px,4vw,42px);font-weight:600;margin:0 0 14px;white-space:nowrap}.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .b{background:var(--deep)}
+footer{background:var(--night);color:#d3e3f3;padding:26px max(5vw,16px) 96px;font-size:15px}footer p{max-width:none;margin:0 0 6px}
+.bar{position:fixed;inset:auto 0 0;z-index:8;display:none;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line)}.bar a{min-height:58px;display:grid;place-items:center;text-decoration:none;font-weight:600}.bar a:last-child{background:#0f7a45;color:#fff}
+@media(max-width:700px){.bar{display:grid}}@media(min-width:701px){footer{padding-bottom:26px}}
+</style>
+<section class="band" id="contact"><div class="wrap con">
+<div><h2 data-t="kT">Venez nous voir</h2><p data-t="addr">3, avenue Moulay Rachid, route de Sefrou, Fès</p><p class="num"><bdi>06 51 24 09 42</bdi></p><div class="acts"><a class="btn b" href="tel:+212651240942" data-t="call">Appeler</a><a class="btn wa" href="https://wa.me/212651240942" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="map" target="_blank" rel="noopener" data-t="way">Itinéraire</a></div></div>
+<div><h3 data-t="hT">Horaires, sans interruption</h3><ul class="hrs" id="hrs"></ul><p class="note" style="margin-top:12px" data-t="hN">Ouvert les jours fériés, sauf s'ils tombent un dimanche.</p></div>
+</div></section>
+<footer><p data-t="f1">Laboratoire Bouayad d'analyses médicales, Fès</p><p data-t="f2">Prototype de démonstration, décembre 2026. Les consignes et la nomenclature doivent être validées par le biologiste avant la mise en ligne.</p></footer>
+<div class="bar"><a href="tel:+212651240942" data-t="call">Appeler</a><a href="#preparer" data-t="bp">Préparer</a><a href="https://wa.me/212651240942" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),WA='https://wa.me/212651240942?text=';
+let L=0;
+// [fr, ar, coefficient B, heures de jeûne, couleur du bouchon, mots-clés, échantillon : 0 sang, 1 urines, 2 selles, code de la nomenclature]
+const A=[
+['Glycémie à jeun','نسبة السكر في الدم على الريق',30,8,'#8a949e','sucre glucose diabete',0,'B118'],
+['HbA1c, hémoglobine glyquée','الهيموغلوبين السكري',100,0,'#7a4fb5','diabete glyquee',0,'B119'],
+['NFS, numération sanguine','تعداد الدم الكامل',80,0,'#7a4fb5','hemogramme globules anemie',0,'B216'],
+['Cholestérol total','الكوليسترول الكلي',30,12,'#d99a14','lipide',0,'B106'],
+['Cholestérol HDL','الكوليسترول HDL',50,12,'#d99a14','lipide bon',0,'B108'],
+['Cholestérol LDL','الكوليسترول LDL',50,12,'#d99a14','lipide mauvais',0,'B109'],
+['Triglycérides','الدهون الثلاثية',50,12,'#d99a14','lipide',0,'B134'],
+['Créatinine','الكرياتينين',30,0,'#d99a14','rein dfg',0,'B111'],
+['Urée','اليوريا',30,0,'#d99a14','rein',0,'B135'],
+['Acide urique','حمض البوليك',30,0,'#d99a14','goutte',0,'B100'],
+['ASAT (TGO)','إنزيم الكبد ASAT',50,0,'#d99a14','foie transaminases',0,'B146'],
+['ALAT (TGP)','إنزيم الكبد ALAT',50,0,'#d99a14','foie transaminases',0,'B147'],
+['Ferritine','الفيريتين',250,0,'#d99a14','fer anemie',0,'B154'],
+['CRP','البروتين المتفاعل C',100,0,'#d99a14','inflammation infection',0,'B370'],
+['VS, vitesse de sédimentation','سرعة الترسب',30,0,'#23272b','inflammation',0,'B223'],
+['TP / INR','زمن البروثرومبين / INR',40,0,'#3f86d1','coagulation sintrom anticoagulant',0,'B236'],
+['TSH','هرمون الغدة الدرقية TSH',250,0,'#d99a14','thyroide',0,'B164'],
+['Vitamine D','فيتامين د',450,0,'#d99a14','25 oh',0,'B384'],
+['β-HCG, grossesse','هرمون الحمل في الدم',250,0,'#d99a14','hcg enceinte',0,'B150'],
+['PSA, prostate','مستضد البروستاتا PSA',300,0,'#d99a14','',0,'B361'],
+['ECBU, urines','فحص البول ECBU',90,0,'#e8d36a','infection urinaire',1,'B241'],
+['Coproculture, selles','زرع البراز',100,0,'#8b5e34','',2,'B255']];
+const P=[['Bilan courant','تحاليل عادية',[0,2,3,4,5,6,7]],['Diabète','السكري',[0,1,7]],['Foie','الكبد',[10,11]],['Thyroïde','الغدة الدرقية',[16]],['Tout effacer','مسح الكل',[]]];
+const sel=new Set();
+const T={brand:['Laboratoire Bouayad','مختبر بوعياد'],n1:['Préparer ma venue','التحضير للزيارة'],n2:['Consignes','التعليمات'],n3:['Rendez-vous','موعد'],n4:['Résultats','النتائج'],n5:['Le laboratoire','المختبر'],n6:['Contact','اتصل بنا'],
+h1:["Laboratoire Bouayad d'analyses médicales, à Fès",'مختبر بوعياد للتحاليل الطبية بفاس'],
+lead:["Choisissez vos analyses : vous saurez s'il faut venir à jeun, quelle est leur cotation dans la nomenclature, et vous pourrez demander un rendez-vous sur WhatsApp.",'اختاروا تحاليلكم لتعرفوا هل يجب الصيام، وما هو رمزها ومعاملها في المصنف الرسمي، ثم اطلبوا موعداً عبر واتساب.'],
+rdv:['Demander un rendez-vous','طلب موعد'],addr:['3, avenue Moulay Rachid, route de Sefrou, Fès','3، شارع مولاي رشيد، طريق صفرو، فاس'],
+vT:['Découvrez le laboratoire en 55 secondes','اكتشفوا المختبر في 55 ثانية'],v1:['Être précis','الدقة'],v1d:['Pour chaque analyse, dans chaque discipline.','في كل تحليل وفي كل تخصص.'],v2:['Être clair','الوضوح'],v2d:['Dans chaque résultat, sur place ou par e-mail.','في كل نتيجة، في المختبر أو عبر البريد الإلكتروني.'],v3:['Être proche','القرب'],v3d:['Jusque chez vous, pour un prélèvement sur appel.','نأتي إليكم لأخذ العينة عند الاتصال.'],vN:['Film en français, avec le son.','الفيلم باللغة الفرنسية مع الصوت.'],
+pT:['Préparez votre venue','حضّروا زيارتكم'],pI:['Cochez les analyses écrites sur votre ordonnance. Les boutons cochent un bilan entier.','ضعوا علامة على التحاليل المكتوبة في الوصفة الطبية. الأزرار تختار مجموعة كاملة من التحاليل.'],
+none:['Aucune analyse trouvée. Envoyez-nous votre ordonnance sur WhatsApp.','لم يتم العثور على أي تحليل. أرسلوا لنا الوصفة عبر واتساب.'],
+cT:['Les consignes avant un prélèvement','التعليمات قبل أخذ العينة'],never:["N'arrêtez jamais un traitement sans l'avis de votre médecin. Dites-nous quels médicaments vous prenez, et à quelle heure.",'لا توقفوا أي علاج دون استشارة طبيبكم. أخبرونا بالأدوية التي تتناولونها وبوقت تناولها.'],
+rT:['Demandez un rendez-vous','اطلبوا موعداً'],rI:['Remplissez le formulaire : il prépare un message que vous envoyez vous-même au laboratoire sur WhatsApp. Nous vous répondons pour confirmer.','املؤوا الاستمارة: ستُحضَّر رسالة ترسلونها بأنفسكم إلى المختبر عبر واتساب، ثم نجيبكم لتأكيد الموعد.'],
+dT:['Prélèvement à domicile, sur appel','أخذ العينات في المنزل عند الاتصال'],dI:['Appelez-nous ou choisissez « À domicile » dans le formulaire, avec votre adresse.','اتصلوا بنا أو اختاروا «في المنزل» في الاستمارة مع كتابة العنوان.'],
+fN:['Nom et prénom','الاسم الكامل'],fT:['Téléphone','رقم الهاتف'],fD:['Date souhaitée','التاريخ المرغوب'],fL:['Lieu du prélèvement','مكان أخذ العينة'],l0:['Au laboratoire','في المختبر'],l1:['À domicile','في المنزل'],fA:['Adresse à domicile','عنوان المنزل'],fB:['Préparer mon message WhatsApp','تحضير رسالة واتساب'],fP:["Ce site n'enregistre pas vos informations sur un serveur.",'هذا الموقع لا يسجل معلوماتكم على أي خادم.'],
+sT:['Recevez vos résultats','استلام النتائج'],sI:['Vos résultats sont couverts par le secret médical. Montrez-les à votre médecin : lui seul peut les interpréter avec votre état de santé.','نتائجكم محمية بالسر الطبي. اعرضوها على طبيبكم لتفسيرها حسب حالتكم الصحية.'],
+lT:['Un laboratoire privé, dirigé par le Dr Karim Bouayad','مختبر خاص تحت إدارة الدكتور كريم بوعياد'],lI:["Biologistes, techniciens et infirmières préleveuses vous accueillent à Fès, du prélèvement jusqu'au résultat validé.",'يستقبلكم بفاس فريق من البيولوجيين والتقنيين والممرضات، من أخذ العينة إلى المصادقة على النتيجة.'],
+iT:['Démarche qualité ISO 15189','نهج الجودة ISO 15189'],iI:["Le laboratoire prépare son accréditation : procédures écrites, contrôles de qualité et suivi de chaque échantillon. L'accréditation n'est pas encore obtenue.",'يستعد المختبر للحصول على الاعتماد: مساطر مكتوبة، مراقبة الجودة وتتبع كل عينة. لم يتم الحصول على الاعتماد بعد.'],
+qT:['Questions fréquentes','أسئلة متكررة'],kT:['Venez nous voir','زورونا'],call:['Appeler','اتصال'],way:['Itinéraire','الطريق'],hT:['Horaires, sans interruption','أوقات العمل دون انقطاع'],hN:["Ouvert les jours fériés, sauf s'ils tombent un dimanche.",'مفتوح أيام العطل الرسمية، إلا إذا صادفت يوم الأحد.'],
+f1:["Laboratoire Bouayad d'analyses médicales, Fès",'مختبر بوعياد للتحاليل الطبية، فاس'],f2:['Prototype de démonstration, décembre 2026. Les consignes et la nomenclature doivent être validées par le biologiste avant la mise en ligne.','نموذج تجريبي، دجنبر 2026. يجب أن يصادق البيولوجي على التعليمات والمصنف قبل النشر.'],bp:['Préparer','التحضير']};
+const TIPS=[
+[['Être à jeun','الصيام'],["Glycémie : 8 à 12 heures sans manger. Bilan lipidique : 12 heures. L'eau plate est autorisée. Pas de café, de thé, de jus ni de cigarette le matin.",'السكر: من 8 إلى 12 ساعة دون أكل. الدهون: 12 ساعة. يُسمح بالماء فقط. لا قهوة ولا شاي ولا عصير ولا تدخين في الصباح.']],
+[['Urines (ECBU)','فحص البول (ECBU)'],["De préférence les premières urines du matin. Lavez-vous les mains, faites une toilette intime, éliminez le premier jet, puis recueillez le milieu du jet dans le flacon stérile. Apportez-le dans l'heure.",'يُفضَّل بول الصباح الأول. اغسلوا اليدين، نظّفوا المنطقة الحساسة، تخلّصوا من الدفعة الأولى ثم اجمعوا منتصف البول في القارورة المعقّمة. أحضروها خلال ساعة.']],
+[['Urines de 24 heures','بول 24 ساعة'],["Le matin, jetez les premières urines et notez l'heure. Recueillez ensuite toutes les urines jusqu'aux premières du lendemain, incluses. Conservez au frais.",'في الصباح تخلّصوا من البول الأول وسجّلوا الساعة، ثم اجمعوا كل البول إلى غاية أول بول من صباح اليوم التالي. احفظوه في مكان بارد.']],
+[['Selles','البراز'],['Recueillez les selles dans le pot stérile fourni par le laboratoire et apportez-le dans les 2 heures.','اجمعوا البراز في العلبة المعقّمة المسلَّمة من المختبر وأحضروها خلال ساعتين.']],
+[['À apporter','ما يجب إحضاره'],["L'ordonnance, la carte d'identité, la carte ou l'attestation CNSS, CNOPS ou mutuelle, et vos anciens résultats.",'الوصفة الطبية، البطاقة الوطنية، بطاقة أو شهادة CNSS أو CNOPS أو التعاضدية، ونتائجكم السابقة.']],
+[['Traitement anticoagulant ou thyroïdien','علاج التخثر أو الغدة الدرقية'],["Signalez-le à l'accueil avec la dose et l'heure de la dernière prise : cela compte pour lire le résultat.",'أخبروا الاستقبال بالجرعة وبوقت آخر تناول للدواء، لأن ذلك مهم لقراءة النتيجة.']]];
+const WAY=[[['Au laboratoire','في المختبر'],["Présentez votre reçu et votre carte d'identité.",'قدّموا الوصل والبطاقة الوطنية.']],[['Par e-mail','عبر البريد الإلكتروني'],["Donnez votre adresse à l'accueil le jour du prélèvement.",'أعطوا عنوانكم الإلكتروني للاستقبال يوم أخذ العينة.']],[['À votre médecin','إلى طبيبكم'],['Nous pouvons envoyer les résultats au médecin prescripteur.','يمكننا إرسال النتائج إلى الطبيب المعالج.']]];
+const D=[['Biochimie','الكيمياء الحيوية','Beckman Coulter AU480'],['Hormonologie et sérologie','الهرمونات والأمصال','Access 2, mini VIDAS'],['Hématologie','أمراض الدم','Mindray BC-780'],['Hémostase','تخثر الدم','Stago STA R Max'],['Bactériologie','علم الجراثيم','MicroScan'],['Biologie moléculaire','البيولوجيا الجزيئية','GeneXpert']];
+const Q=[
+[["Puis-je boire de l'eau si je suis à jeun ?",'هل يمكنني شرب الماء وأنا صائم للتحليل؟'],["Oui, de l'eau plate seulement. Évitez le café, le thé, les jus et le tabac.",'نعم، الماء فقط. تجنبوا القهوة والشاي والعصير والتدخين.']],
+[['Je ne trouve pas mon analyse, que faire ?','لم أجد التحليل المطلوب، ماذا أفعل؟'],['Envoyez une photo de votre ordonnance sur WhatsApp au 06 51 24 09 42. Nous vous dirons comment vous préparer.','أرسلوا صورة الوصفة عبر واتساب إلى الرقم 06 51 24 09 42 وسنخبركم بكيفية التحضير.']],
+[['Que veut dire « B30 × 1,10 » ?','ماذا يعني « B30 × 1,10 »؟'],["B30 est le coefficient de l'analyse dans la nomenclature marocaine. 1,10 est la valeur du B dans la convention CNSS / CNOPS / AMO. L'accueil vous renseigne à partir de votre ordonnance.",'B30 هو معامل التحليل في المصنف المغربي، و1,10 هي قيمة B في اتفاقية CNSS / CNOPS / AMO. يقدم لكم الاستقبال المعلومات حسب وصفتكم.']],
+[['Venez-vous prélever à la maison ?','هل تأخذون العينات في المنزل؟'],['Oui, sur appel. Indiquez votre adresse et le nombre de personnes à prélever.','نعم، عند الاتصال. أعطونا العنوان وعدد الأشخاص.']],
+[['Êtes-vous ouverts les jours fériés ?','هل المختبر مفتوح أيام العطل؟'],["Oui, sauf si le jour férié tombe un dimanche.",'نعم، إلا إذا صادف يوم العطلة يوم الأحد.']]];
+const X={jeun:h=>[`Venez à jeun depuis ${h} heures`,`صوموا ${h} ساعة قبل المجيء`],libre:['Pas besoin d\'être à jeun','لا حاجة للصيام'],vide:['Choisissez vos analyses','اختاروا تحاليلكم'],videT:["Cochez au moins une analyse pour voir la préparation et la nomenclature.",'ضعوا علامة على تحليل واحد على الأقل.'],eau:["L'eau plate est autorisée. En cas de diabète traité ou de grossesse, demandez-nous conseil avant de jeûner.",'يُسمح بالماء. في حالة علاج السكري أو الحمل، استشيرونا قبل الصيام.'],ur:["Flacon stérile à retirer au laboratoire.",'قارورة معقّمة تُسلَّم من المختبر.'],se:['Pot stérile à retirer au laboratoire.','علبة معقّمة تُسلَّم من المختبر.'],tot:['Total nomenclature','مجموع المعاملات'],est:['Nomenclature des actes de biologie médicale, convention CNSS / CNOPS / AMO.','المصنف الرسمي لأعمال البيولوجيا الطبية، اتفاقية CNSS / CNOPS / AMO.'],go:['Demander un rendez-vous avec ces analyses','طلب موعد لهذه التحاليل'],s0:['sans jeûne','بدون صيام'],s1:h=>[`à jeun ${h} h`,`صيام ${h} س`],
+e1:['Indiquez votre nom et votre téléphone.','اكتبوا الاسم ورقم الهاتف.'],e2:['Choisissez une date à partir d\'aujourd\'hui.','اختاروا تاريخاً ابتداءً من اليوم.'],e3:['Le laboratoire est fermé le dimanche. Choisissez un autre jour.','المختبر مغلق يوم الأحد. اختاروا يوماً آخر.'],e4:['Indiquez votre adresse pour le prélèvement à domicile.','اكتبوا العنوان لأخذ العينة في المنزل.'],send:['Ouvrir WhatsApp et envoyer','فتح واتساب والإرسال'],hi:['Bonjour, je souhaite un rendez-vous.','السلام عليكم، أريد حجز موعد.'],an:['Analyses','التحاليل'],on:h=>[`Ouvert maintenant, jusqu'à ${h}`,`مفتوح الآن إلى غاية ${h}`],off:h=>[`Fermé. Ouvre ${h[0]}`,`مغلق. يفتح ${h[1]}`],ph:['Rechercher : glycémie, NFS, TSH…','ابحثوا: السكر، تعداد الدم، TSH…'],shut:['Fermé','مغلق']};
+const DAYS=[['Lundi','الاثنين'],['Mardi','الثلاثاء'],['Mercredi','الأربعاء'],['Jeudi','الخميس'],['Vendredi','الجمعة'],['Samedi','السبت'],['Dimanche','الأحد']];
+const H=[[450,1110],[450,1110],[450,1110],[450,1110],[450,1110],[450,900],null];
+const hm=m=>L?`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`:`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}`;
+const now=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Casablanca',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday),m:+p.hour*60+ +p.minute,iso:`${p.year}-${p.month}-${p.day}`}};
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const nom=b=>`<bdi dir="ltr">B${b} × 1,10</bdi>`;
+const pair=(a,h)=>a.map(([t,p])=>`<div><h3>${t[L]}</h3><p>${p[L]}</p></div>`).join('');
+
+function list(){const q=plain($('q').value.trim());let n=0;
+ $('list').innerHTML=A.map((a,i)=>{const ok=!q||plain(a[0]+' '+a[1]+' '+a[5]).includes(q);n+=ok;return `<label ${ok?'':'hidden'}><input type="checkbox" id="a${i}" data-k="${i}" ${sel.has(i)?'checked':''}><i style="background:linear-gradient(${a[4]} 32%,#f4f8fc 32%)"></i><span>${a[L]}<small>${a[7]} · ${a[3]?X.s1(a[3])[L]:X.s0[L]}</small></span></label>`}).join('');$('none').hidden=n>0}
+function slip(){const s=[...sel].sort((x,y)=>x-y).map(i=>A[i]);
+ if(!s.length){$('slip').innerHTML=`<p class="big">${X.vide[L]}</p><p>${X.videT[L]}</p>`;return}
+ const h=Math.max(...s.map(a=>a[3])),t=s.reduce((n,a)=>n+a[2],0);
+ $('slip').innerHTML=`<p class="big">${h?X.jeun(h)[L]:X.libre[L]}</p>${h?`<p>${X.eau[L]}</p>`:''}${s.some(a=>a[6]==1)?`<p>${X.ur[L]}</p>`:''}${s.some(a=>a[6]==2)?`<p>${X.se[L]}</p>`:''}<ul>${s.map(a=>`<li><span>${a[L]}<small>${a[7]}</small></span><b>${nom(a[2])}</b></li>`).join('')}</ul><div class="sum"><span>${X.tot[L]}</span><b>${nom(t)}</b></div><a class="btn" href="#rdv">${X.go[L]}</a><p class="note" style="margin:0">${X.est[L]}</p>`}
+function status(){const n=now(),t=H[n.d],on=t&&n.m>=t[0]&&n.m<t[1];$('open').className='open'+(on?' on':'');let s;
+ if(on)s=X.on(hm(t[1]))[L];else{let k=n.d,j=0;if(!t||n.m>=t[1])do{k=(k+1)%7;j++}while(!H[k]);const w=j==0?["aujourd'hui",'اليوم']:j==1?['demain','غداً']:[DAYS[k][0].toLowerCase(),'يوم '+DAYS[k][1]];s=X.off([`${w[0]} à ${hm(450)}`,`${w[1]} على الساعة ${hm(450)}`])[L]}
+ $('open').lastElementChild.textContent=s;
+ $('hrs').innerHTML=DAYS.map((d,i)=>`<li class="${i==n.d?'now':''}"><span>${d[L]}</span><bdi>${H[i]?hm(H[i][0])+' – '+hm(H[i][1]):X.shut[L]}</bdi></li>`).join('')}
+function all(){document.documentElement.lang=L?'ar':'fr';document.documentElement.dir=L?'rtl':'ltr';$('lang').textContent=L?'Français':'العربية';$('lang').lang=L?'fr':'ar';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][L]);$('q').placeholder=X.ph[L];$('q').ariaLabel=X.ph[L];
+ $('chips').innerHTML=P.map((p,i)=>`<button type="button" data-p="${i}">${p[L]}</button>`).join('');
+ $('tips').innerHTML=pair(TIPS);$('way').innerHTML=pair(WAY);$('disc').innerHTML=D.map(d=>`<li>${d[L]}<small><bdi>${d[2]}</bdi></small></li>`).join('');
+ $('faq').innerHTML=Q.map(([q,r],i)=>`<details ${i?'':'open'}><summary>${q[L]}</summary><p>${r[L]}</p></details>`).join('');
+ $('ready').hidden=$('err').hidden=true;list();slip();status()}
+$('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Laboratoire Bouayad, avenue Moulay Rachid, route de Sefrou, Fès');
+$('jour').min=now().iso;
+$('lang').onclick=()=>{L=1-L;try{localStorage.setItem('lb-lang',L)}catch(e){}all()};
+$('q').oninput=list;
+$('list').onchange=e=>{const k=+e.target.dataset.k;e.target.checked?sel.add(k):sel.delete(k);slip()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel.clear();P[b.dataset.p][2].forEach(i=>sel.add(i));$('q').value='';list();slip()};
+$('lieu').onchange=()=>{$('adrB').hidden=$('lieu').value!='1'};
+$('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),d=v('jour'),dom=v('lieu')=='1';
+ const er=!v('nom')||!/\d{6,}/.test(v('tel').replace(/\D/g,''))?X.e1:!d||d<now().iso?X.e2:new Date(d+'T12:00').getDay()==0?X.e3:dom&&!v('adr')?X.e4:null;
+ $('err').hidden=!er;$('ready').hidden=true;if(er){$('err').textContent=er[L];return}
+ const m=[X.hi[L],`${T.fN[L]} : ${v('nom')}`,`${T.fT[L]} : ${v('tel')}`,`${T.fD[L]} : ${d.split('-').reverse().join('/')}`,`${T.fL[L]} : ${(dom?T.l1:T.l0)[L]}`,...(dom?[`${T.fA[L]} : ${v('adr')}`]:[]),...(sel.size?[`${X.an[L]} : ${[...sel].map(i=>A[i][L]).join(', ')}`]:[])].join('\n');
+ const r=$('ready');r.replaceChildren(Object.assign(document.createElement('pre'),{textContent:m}),Object.assign(document.createElement('a'),{className:'btn wa',href:WA+encodeURIComponent(m),target:'_blank',rel:'noopener',textContent:X.send[L]}));r.hidden=false};
+try{L=+localStorage.getItem('lb-lang')||0}catch(e){}
+all();setInterval(status,60000);
+const hot=window.claude?.hot,ids=['nom','tel','jour','lieu','adr'];
+hot?.snapshot?.(()=>({pick:[...sel],L,v:ids.map(i=>$(i).value)}));
+hot?.ready?.(d=>{if(d?.pick){sel.clear();d.pick.forEach(i=>sel.add(i));L=d.L;ids.forEach((i,n)=>$(i).value=d.v[n]);$('lieu').onchange();all()}});
+}
+</script>
+</body></html>
